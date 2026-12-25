@@ -1,0 +1,2971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="midnight">
+<head>
+<meta charset="UTF-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Study OS Complete — الجدول + مشغل PDF احترافي + بومودورو + ترفيه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1c2842;
+    --border: #2b3c5e;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-2: #6366f1;
+    --accent-soft: rgba(59, 130, 246, 0.16);
+    --danger: #ef4444;
+    --success: #10b981;
+    --paper: #ffffff;
+    --nav-h: 58px;
+  }
+  html[data-theme="lofi"] {
+    --bg: #0f0a1e; --surface: #18122b; --surface-2: #241b3f; --border: #3a2d63;
+    --text: #f5f3ff; --muted: #b0a6cf; --accent: #a78bfa; --accent-2: #38bdf8;
+    --accent-soft: rgba(167, 139, 250, 0.18);
+  }
+  html[data-theme="cozy"] {
+    --bg: #1c1613; --surface: #271f1a; --surface-2: #352a23; --border: #4d3c31;
+    --text: #faf3ea; --muted: #c2aa93; --accent: #f59e0b; --accent-2: #fb7185;
+    --accent-soft: rgba(245, 158, 11, 0.18);
+  }
+  html[data-theme="forest"] {
+    --bg: #0c1713; --surface: #14251f; --surface-2: #1d352c; --border: #2a4d40;
+    --text: #ecfdf5; --muted: #8cb5a5; --accent: #10b981; --accent-2: #2dd4bf;
+    --accent-soft: rgba(16, 185, 129, 0.18);
+  }
+  html[data-theme="day"] {
+    --bg: #f1f5f9; --surface: #ffffff; --surface-2: #e9eff7; --border: #cbd5e1;
+    --text: #0f172a; --muted: #475569; --accent: #2563eb; --accent-2: #4f46e5;
+    --accent-soft: rgba(37, 99, 235, 0.12);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; width: 100%;
+    font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    background: var(--bg); color: var(--text);
+    overflow: hidden;
+  }
+  .num { font-family: 'Inter', 'Cairo', sans-serif; font-variant-numeric: tabular-nums; }
+  button, select, input, textarea { font-family: inherit; }
+  button {
+    cursor: pointer; border: none; background: var(--surface-2); color: var(--text);
+    border-radius: 10px; padding: 7px 12px; font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background .15s, transform .08s, opacity .15s; user-select: none;
+  }
+  button:hover { opacity: 0.92; }
+  button:active { transform: scale(0.96); }
+  button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+  button.danger { background: rgba(239,68,68,.16); color: #fca5a5; }
+  html[data-theme="day"] button.danger { color: #b91c1c; }
+  button.icon-btn { width: 36px; height: 36px; padding: 0; font-size: 16px; border-radius: 10px; flex-shrink: 0; }
+  button.active { background: var(--accent); color: #fff; }
+  a.btn-link {
+    text-decoration: none; cursor: pointer; background: var(--surface-2); color: var(--text);
+    border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  /* Top App Bar */
+  .app-nav {
+    height: var(--nav-h); background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 12px; gap: 8px; position: relative; z-index: 60;
+  }
+  body.cn-fullscreen .app-nav { display: none !important; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 14px; white-space: nowrap; }
+  .brand-logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+  .nav-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; max-width: 100%; }
+  .nav-tab { padding: 6px 10px; border-radius: 10px; font-size: 12px; background: transparent; color: var(--muted); white-space: nowrap; }
+  .nav-tab.active { background: var(--accent-soft); color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .badge-pill { padding: 4px 8px; border-radius: 999px; background: var(--surface-2); font-size: 11px; font-weight: 800; }
+  /* Views */
+  .view { display: none; height: calc(100vh - var(--nav-h)); width: 100%; flex-direction: column; overflow: hidden; }
+  .view.active { display: flex; }
+  body.cn-fullscreen #editorView { height: 100vh !important; }
+  .scroll-pane { flex: 1; overflow-y: auto; padding: 14px 16px 40px; max-width: 1440px; width: 100%; margin: 0 auto; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
+  }
+  .muted { color: var(--muted); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  /* Schedule Board */
+  .cols-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; align-items: start; }
+  .day-col { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 220px; }
+  .day-col.drop-over { outline: 2px dashed var(--accent); outline-offset: 2px; background: var(--accent-soft); }
+  .day-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .task-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+    display: flex; flex-direction: column; gap: 6px; cursor: grab;
+  }
+  .task-card.done { opacity: 0.56; }
+  .task-card.done .task-title { text-decoration: line-through; }
+  .pill { padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 800; background: var(--accent-soft); color: var(--accent); }
+  .pill.math { background: rgba(59,130,246,.2); color: #60a5fa; }
+  .pill.chem { background: rgba(16,185,129,.2); color: #34d399; }
+  .pill.phys { background: rgba(139,92,246,.2); color: #a78bfa; }
+  .pill.arab { background: rgba(245,158,11,.2); color: #fbbf24; }
+  html[data-theme="day"] .pill.math { color: #1d4ed8; }
+  html[data-theme="day"] .pill.chem { color: #047857; }
+  html[data-theme="day"] .pill.phys { color: #6d28d9; }
+  html[data-theme="day"] .pill.arab { color: #b45309; }
+  .task-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 1px solid var(--border); gap: 4px; }
+  .task-foot button { padding: 3px 7px; font-size: 10.5px; border-radius: 7px; background: var(--surface); }
+  .task-foot button.on-sky { background: rgba(14,165,233,.22); color: #38bdf8; }
+  .task-foot button.on-em { background: rgba(16,185,129,.22); color: #34d399; }
+  .inp {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 7px 10px; font-size: 12.5px; outline: none;
+  }
+  /* Companion / Buddy */
+  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .buddy-ico { width: 54px; height: 54px; border-radius: 16px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 30px; animation: floaty 3s ease-in-out infinite; cursor: pointer; flex-shrink: 0; }
+  @keyframes breathe { 0%, 100% { transform: scale(0.75); opacity: 0.65; } 40%, 60% { transform: scale(1.14); opacity: 1; } }
+  .breathe-orb { width: 88px; height: 88px; border-radius: 50%; margin: 8px auto; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .breathe-orb.run { animation: breathe 10s ease-in-out infinite; }
+  /* ==================== NATIVE COLLANOTE (NO IFRAME) ==================== */
+  .cn-home-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .cn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+  .cn-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: .12s; }
+  .cn-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .cn-prev { height: 112px; display: flex; align-items: center; justify-content: center; background: var(--surface-2); font-size: 34px; background-size: cover; background-position: center; }
+  .cn-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .cn-title { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cn-meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
+  .cn-fab { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 28px; display: flex; gap: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.45); z-index: 25; }
+  #editorView { position: relative; }
+  .editor-stage { flex: 1; position: relative; overflow: auto; overflow-anchor: none; background: var(--bg); -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; padding: 16px 12px 92px; }
+  .pages-container { display: flex; flex-direction: column; align-items: center; gap: 16px; width: fit-content; min-width: 100%; margin: 0 auto; }
+  .page-card { position: relative; background: var(--paper); box-shadow: 0 4px 16px rgba(0,0,0,.38); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+  .page-card canvas.bg-canvas { display: block; pointer-events: none; width: 100%; height: 100%; }
+  .page-card canvas.draw-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: crosshair; }
+  .page-badge { position: absolute; bottom: 8px; left: 10px; background: rgba(15,23,42,.68); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 10px; pointer-events: none; }
+  .pdf-loading { position: fixed; inset: 0; background: rgba(11,17,32,.9); color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; z-index: 150; text-align: center; padding: 20px; }
+  .pdf-loading.show { display: flex; }
+  .tool-fab-wrapper { position: fixed; top: 70px; left: 14px; z-index: 80; direction: ltr; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  body.cn-fullscreen .tool-fab-wrapper { top: 14px; }
+  .quick-row { display: flex; align-items: center; gap: 8px; }
+  .quick-tools { display: flex; align-items: center; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  .quick-tools button { width: 38px; height: 38px; padding: 0; font-size: 16px; border-radius: 50%; }
+  .tool-fab-btn { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 20px; box-shadow: 0 8px 24px rgba(0,0,0,.45); border: 2px solid rgba(255,255,255,.2); touch-action: none; }
+  .drag-grip { width: 22px; height: 38px; display: flex; align-items: center; justify-content: center; color: var(--muted); cursor: grab; touch-action: none; }
+  .tool-drawer { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.55); width: 300px; max-height: calc(100vh - 130px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; direction: rtl; }
+  .tool-drawer.collapsed { display: none; }
+  .drawer-sec { display: flex; flex-direction: column; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .drawer-sec:last-child { border-bottom: none; padding-bottom: 0; }
+  .drawer-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); cursor: pointer; }
+  .color-dot.active { border-color: var(--accent); transform: scale(1.16); box-shadow: 0 0 0 2px #fff; }
+  .page-pill { position: fixed; bottom: 14px; left: 14px; z-index: 70; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 6px 12px; font-size: 12px; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .zoom-pill { position: fixed; bottom: 14px; right: 14px; z-index: 70; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 4px 6px; display: flex; align-items: center; gap: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .zoom-pill button { width: 30px; height: 30px; padding: 0; border-radius: 50%; }
+  .laser-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 65; }
+  .tape-strip { position: absolute; background: #1e293b; border: 2px dashed #64748b; border-radius: 6px; cursor: pointer; z-index: 15; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 11px; font-weight: 600; }
+  .tape-strip.revealed { background: rgba(30,41,59,0.08); border-color: rgba(100,116,139,0.35); color: transparent; }
+  .tape-strip .tape-del { position: absolute; top: -8px; left: -8px; width: 18px; height: 18px; border-radius: 50%; background: #ef4444; color: #fff; font-size: 10px; display: none; padding: 0; }
+  .tape-strip:hover .tape-del { display: flex; }
+  .sticky-note { position: absolute; width: 170px; min-height: 90px; background: #fef08a; color: #0f172a; border-radius: 8px; padding: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.28); z-index: 16; display: flex; flex-direction: column; gap: 4px; }
+  .sticky-note.green { background: #bbf7d0; } .sticky-note.pink { background: #fbcfe8; } .sticky-note.blue { background: #bfdbfe; }
+  .sticky-head { display: flex; justify-content: space-between; font-size: 10px; color: #475569; }
+  .sticky-head button { width: 18px; height: 18px; padding: 0; border-radius: 4px; background: rgba(0,0,0,.1); color: #0f172a; font-size: 10px; }
+  .sticky-body { width: 100%; flex: 1; min-height: 55px; background: transparent; border: none; outline: none; resize: both; font-size: 12px; color: #0f172a; }
+  .bm-chip { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 4px 8px; border-radius: 12px; font-size: 11px; cursor: pointer; }
+  .bm-chip.active { border-color: var(--accent); color: var(--accent); }
+  .side-widget { position: fixed; top: 72px; right: 14px; width: 256px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.45); z-index: 85; display: none; flex-direction: column; gap: 10px; }
+  .side-widget.open { display: flex; }
+  .calc-display { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 18px; text-align: left; direction: ltr; }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; direction: ltr; }
+  /* Mini Game & Mixer */
+  .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .mem-btn { height: 56px; font-size: 22px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+  .mem-btn.open { background: var(--accent-soft); border-color: var(--accent); }
+  .slider-row { display: flex; align-items: center; gap: 8px; background: var(--surface-2); padding: 8px 10px; border-radius: 10px; }
+  .slider-row input[type=range] { flex: 1; accent-color: var(--accent); }
+  .chart-wrap { position: relative; height: 260px; }
+  /* Modals & Toast */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; z-index: 160; padding: 16px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 410px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .modal h3 { margin: 0; font-size: 16px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .toast { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); background: #0284c7; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .22s; z-index: 220; white-space: nowrap; }
+  .toast.show { opacity: 1; }
+  .video-box { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+  /* ===== High-Taste Polish: Scrollbars, Focus Glow, Transitions, Command Palette & Warmth Filter ===== */
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 38%, transparent); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .view.active { animation: viewFadeIn .22s ease-out; }
+  @keyframes viewFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .pomo-running { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 28%, transparent); }
+  #nightWarmthOverlay { position: fixed; inset: 0; pointer-events: none; z-index: 9998; background: rgba(255, 145, 35, 0); transition: background .2s ease; }
+  .cmd-backdrop { position: fixed; inset: 0; z-index: 9999; background: rgba(2, 6, 23, 0.58); backdrop-filter: blur(8px); display: none; align-items: flex-start; justify-content: center; padding-top: 12vh; }
+  .cmd-backdrop.open { display: flex; animation: viewFadeIn .16s ease-out; }
+  .cmd-panel { width: min(540px, 92vw); background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.45); overflow: hidden; }
+  .cmd-input { width: 100%; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: var(--text); padding: 14px 16px; font-size: 14px; outline: none; font-family: inherit; }
+  .cmd-list { max-height: 310px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
+  .cmd-item { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; background: transparent; color: var(--text); padding: 10px 12px; border-radius: 11px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: right; transition: background .12s; }
+  .cmd-item:hover { background: var(--surface-2); }
+  .cmd-kbd { font-size: 10.5px; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; font-family: ui-monospace, monospace; }
+  .quote-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 14px; border-radius: 14px; margin-bottom: 12px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 13%, var(--surface)), color-mix(in srgb, var(--accent-2) 10%, var(--surface))); border: 1px solid var(--border); }
+  .countdown-pill { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, var(--surface-2)); color: var(--text); border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .view.active, .cmd-backdrop.open { animation: none; } }
+  /* ===== Floating Pinned Study With Me Mini-Player + Calendar Banner ===== */
+  .overdue-banner { display:none; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px 14px; border-radius:14px; margin-bottom:10px; background:linear-gradient(90deg, rgba(245,158,11,.18), rgba(239,68,68,.12)); border:1px solid rgba(245,158,11,.45); font-size:12.5px; }
+  .overdue-banner.show { display:flex; }
+  #miniSwmDock { position:fixed; bottom:18px; left:18px; width:270px; background:#090d16; border:1px solid var(--border); border-radius:16px; box-shadow:0 18px 42px rgba(0,0,0,.55); overflow:hidden; z-index:9500; display:none; touch-action:none; }
+  #miniSwmDock.show { display:block; animation:viewFadeIn .18s ease-out; }
+  #miniSwmHead { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:6px 10px; background:rgba(15,23,42,.92); color:#f8fafc; font-size:11.5px; font-weight:700; cursor:move; user-select:none; }
+  #miniSwmStage { width:100%; aspect-ratio:16/9; position:relative; background:#090d16; }
+  #miniSwmDock.collapsed #miniSwmStage { display:none; }
+  /* ===== Full-Width Always-Working Study With Me Display & Floating Buddy ===== */
+  #swmStageWrap { position: relative; width: 100%; aspect-ratio: 16/9; max-height: 68vh; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: #090d16; box-shadow: 0 18px 46px rgba(0,0,0,.38); }
+  #swmStageWrap.swm-fullscreen { position: fixed !important; inset: 0 !important; z-index: 9800 !important; width: 100vw !important; height: 100vh !important; max-height: 100vh !important; aspect-ratio: auto !important; border-radius: 0 !important; border: 0 !important; }
+  .swm-scene-btn { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; transition: .15s; }
+  .swm-scene-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .swm-overlay-bar { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 14px; background: rgba(9, 13, 22, 0.72); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.14); color: #f8fafc; z-index: 12; }
+  .swm-ctrl-btn { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; transition: .14s; white-space: nowrap; }
+  .swm-ctrl-btn:hover { background: rgba(255,255,255,.22); }
+  .swm-ctrl-btn.primary { background: var(--accent); border-color: var(--accent); }
+  #swmBuddyFloat { position: absolute; top: 14px; right: 14px; max-width: 290px; display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-radius: 16px; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.18); color: #f8fafc; z-index: 15; box-shadow: 0 12px 28px rgba(0,0,0,.42); opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .28s ease, transform .28s ease; }
+  #swmBuddyFloat.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .swm-buddy-close { background: transparent; border: 0; color: #cbd5e1; font-size: 13px; cursor: pointer; padding: 0 2px; line-height: 1; }
+  .pill.eng { background: rgba(16,185,129,.18); color: #34d399; border: 1px solid rgba(16,185,129,.35); }
+  #scheduleCols { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+
+/* ===== YouTube Study With Me Player ===== */
+#swmYoutubeControls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+#swmYoutubeUrl{flex:1;min-width:220px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font:inherit;direction:ltr}
+#swmYoutubeHost{position:absolute;inset:0;width:100%;height:100%;background:#000}
+#swmYoutubeHost iframe,#miniSwmStage iframe{width:100%;height:100%;border:0;display:block;background:#000}
+#swmYoutubeFallback{margin-top:9px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);font-size:12px;line-height:1.7}
+#swmYoutubeFallback[hidden]{display:none}
+#miniSwmStage #swmYoutubeHost{position:absolute;inset:0}
+#miniSwmStage{position:relative}
+#swmYoutubeStatus{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+#swmYoutubeOpen{background:#c00;color:#fff}
+
+</style>
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="app-nav">
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <span class="hidden sm:inline">Study OS</span>
+      <span id="hdrLv" class="badge-pill num">Lv.1</span>
+      <span id="hdrCoins" class="badge-pill num">🪙 30</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="scheduleView">📅 الجدول</button>
+      <button class="nav-tab" data-view="homeView">📒 المشغل والدفاتر</button>
+      <button class="nav-tab" data-view="swmView">🎥 Study With Me</button>
+      <button class="nav-tab" data-view="funView">🎮 الراحة والترفيه</button>
+      <button class="nav-tab" data-view="statsView">📊 الإحصائيات</button>
+    </div>
+    <div class="nav-right">
+      <button id="navTimerBtn" class="num" style="padding:5px 10px;" title="تشغيل/إيقاف المؤقت (Space)">⏱️ 25:00</button>
+      <button id="geminiSyncBtn" class="icon-btn" title="جهّز ملخص حالتك وابعته لـ Gemini" style="width:auto;padding:0 10px;font-size:11.5px;font-weight:700;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 26%,var(--surface-2)),color-mix(in srgb,var(--accent-2) 22%,var(--surface-2)));border-color:color-mix(in srgb,var(--accent) 45%,transparent);">🤖 Gemini</button>
+      <button id="cmdBtn" class="icon-btn" title="أوامر سريعة (Ctrl+K)" style="width:auto;padding:0 9px;font-size:11.5px;font-weight:700;">⌘K</button>
+      <button id="notifBtn" class="icon-btn" title="إشعارات الخلفية">🔔</button>
+      <button id="themeBtn" class="icon-btn" title="تغيير الثيم">🎨</button>
+    </div>
+  </nav>
+  <!-- ==================== 1. SCHEDULE VIEW ==================== -->
+  <div id="scheduleView" class="view active">
+    <div class="scroll-pane">
+      <!-- Tasteful Quote + Live Countdown + Quick-Win Strip -->
+      <div class="quote-strip">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+          <span style="font-size:15px;">✨</span>
+          <span id="dailyQuoteText" style="font-size:12.5px;font-weight:600;line-height:1.45;">خطوة صغيرة دلوقتي أحسن من خطة مثالية بكرة.</span>
+          <button id="quoteShuffleBtn" title="جملة جديدة" style="padding:3px 7px;font-size:11px;border-radius:8px;">↻</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span id="thuCountdown" class="countdown-pill num">⏳ جاري الحساب...</span>
+          <button id="quickWinBtn" class="primary" style="padding:5px 11px;font-size:11.5px;border-radius:999px;">⚡ أسرع مهمة الآن</button>
+        </div>
+      </div>
+      <!-- Companion + Timer + Quick Actions Strip -->
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="card" style="margin:0;display:flex;align-items:center;gap:12px;">
+          <div id="buddyAvatar" class="buddy-ico" title="اضغط للتشجيع">🦊</div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:800;font-size:13px;">صاحبك في المذاكرة</div>
+            <div id="buddySpeech" class="muted" style="font-size:11.5px;margin-top:2px;">أنا معاك أهو! اختار طاقتك ونبدأ ولو بـ 15 دقيقة.</div>
+            <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;">
+              <button data-energy="high" class="energy-btn" style="padding:3px 7px;font-size:10.5px;">🔥 فائق 50د</button>
+              <button data-energy="mid" class="energy-btn" style="padding:3px 7px;font-size:10.5px;">⚡ عادي 25د</button>
+              <button data-energy="low" class="energy-btn" style="padding:3px 7px;font-size:10.5px;">😴 تعبان 15د</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:12.5px;">⏱️ مؤقت بومودورو</strong>
+            <span id="timerLabel" class="muted num" style="font-size:11px;">يعمل في الخلفية</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span id="pomoDisplay" class="num" style="font-size:28px;font-weight:900;">25:00</span>
+            <div style="display:flex;gap:6px;">
+              <button id="pomoToggle" class="primary">ابدأ</button>
+              <button id="pomoReset">إعادة</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+            <button data-p="15" class="p-btn" style="padding:3px 8px;font-size:10.5px;">15د</button>
+            <button data-p="25" class="p-btn active" style="padding:3px 8px;font-size:10.5px;">25د</button>
+            <button data-p="50" class="p-btn" style="padding:3px 8px;font-size:10.5px;">50د</button>
+            <button data-p="90" class="p-btn" style="padding:3px 8px;font-size:10.5px;">90د</button>
+            <button id="pomo2hPreset" class="p-btn" style="padding:3px 8px;font-size:10.5px;" title="ساعتين مذاكرة + نص ساعة بريك">2س/30د</button>
+            <span id="pomoPhaseBadge" class="badge-pill" style="font-size:10px;margin-right:auto;">🎯 تركيز</span>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:11px;">
+            <label class="muted">تركيز (د):</label>
+            <input id="customFocusInp" type="number" min="1" max="300" value="25" class="inp num" style="width:58px;padding:3px 6px;font-size:11.5px;" />
+            <label class="muted">بريك (د):</label>
+            <input id="customBreakInp" type="number" min="1" max="120" value="5" class="inp num" style="width:54px;padding:3px 6px;font-size:11.5px;" />
+            <button id="applyCustomPomoBtn" class="primary" style="padding:3px 9px;font-size:11px;">تطبيق</button>
+          </div>
+        </div>
+        <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+            <span id="kpiPct" class="num">الإنجاز: 0%</span>
+            <span id="kpiRem" class="muted num">متبقي: --</span>
+          </div>
+          <div style="height:9px;background:var(--surface-2);border-radius:999px;overflow:hidden;">
+            <div id="kpiBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:.3s;"></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button id="quickRain" style="padding:4px 8px;font-size:11px;">🌧️ مطر</button>
+            <button id="quickBrown" style="padding:4px 8px;font-size:11px;">☕ كافيه</button>
+            <button id="quickMute" style="padding:4px 8px;font-size:11px;">🔇</button>
+            <button id="openPlayerShortcut" class="primary" style="padding:4px 9px;font-size:11px;margin-right:auto;">📒 افتح المشغل</button>
+          </div>
+        </div>
+      </div>
+      <!-- Filter & Actions Bar -->
+      <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <input id="taskSearch" class="inp" type="search" placeholder="ابحث باسم الدرس أو المدرس..." style="flex:1;min-width:160px;" />
+        <select id="subjFilter" class="inp">
+          <option value="all">كل المواد</option>
+          <option>English</option><option>Arabic</option><option>Chemistry</option><option>Math</option><option>Physics</option><option>غير مصنّف</option>
+        </select>
+        <select id="statFilter" class="inp">
+          <option value="all">كل الحالات</option>
+          <option value="todo">المتبقي فقط</option>
+          <option value="done">المنجز فقط</option>
+        </select>
+        <select id="speedSelect" class="inp num">
+          <option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5" selected>1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
+        </select>
+        <button id="rebalanceBtn" class="primary" title="توزيع كل المهام المتبقية بذكاء من النهارده">🔄 رتّب التقويم من اليوم</button>
+        <button id="rescueBtn">🚨 طوق النجاة</button>
+        <button id="addTaskBtn" class="primary">＋ مهمة</button>
+        <button id="exportJsonBtn">تصدير JSON</button>
+        <label style="cursor:pointer;background:var(--surface-2);padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:700;">
+          استيراد JSON
+          <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button id="resetTasksBtn" class="danger">إعادة ضبط</button>
+      </div>
+      <div id="overdueBanner" class="overdue-banner">
+        <span id="overdueText">⚠️ عندك مهام متأخرة من أيام عدّت.</span>
+        <button id="overdueFixBtn" class="primary" style="padding:5px 12px;font-size:12px;">نقل وترتيب من النهارده</button>
+      </div>
+      <div id="scheduleCols" class="cols-grid"></div>
+      <!-- Archive / Coming Soon Section (Chemistry Lesson 4 etc.) -->
+      <div class="card" style="margin-top:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div>
+            <h3 style="margin:0;font-size:14.5px;">📦 أرشيف الحصص اللي لسه منزلتش <span id="archiveCountBadge" class="badge-pill num">0</span></h3>
+            <div class="muted" style="font-size:11.5px;">أي حصة لسه منزلتش (زي الكيمستري الرابعة) محطوطة هنا عشان ما تزحمش جدولك. أول ما تنزل عدّل وقتها واضغط «أنزلها في الجدول».</div>
+          </div>
+          <button id="addArchiveTaskBtn" style="font-size:12px;padding:6px 10px;">＋ إضافة للأرشيف</button>
+        </div>
+        <div id="archiveList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+  <!-- ==================== 2. COLLANOTE HOME (NATIVE, NO IFRAME) ==================== -->
+  <div id="homeView" class="view">
+    <div class="cn-home-bar">
+      <div style="font-weight:800;font-size:14.5px;">📒 مكتبة الدفاتر وملفات PDF (CollaNote Web Pro)</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <input id="cnSearch" class="inp" type="text" placeholder="ابحث عن دفتر أو PDF..." />
+        <button class="cat-tab active" data-cat="all">الكل</button>
+        <button class="cat-tab" data-cat="note">📝 ملحوظات</button>
+        <button class="cat-tab" data-cat="planner">📅 خطط</button>
+        <button class="cat-tab" data-cat="pdf">📄 PDF</button>
+      </div>
+    </div>
+    <div class="scroll-pane" style="padding-bottom:92px;">
+      <div id="notesGrid" class="cn-grid"></div>
+      <div id="emptyState" style="display:none;text-align:center;padding:50px 20px;" class="muted">
+        <div style="font-size:44px;margin-bottom:8px;">📒</div>
+        لا توجد دفاتر هنا بعد — اضغط على <b>+ دفتر جديد</b> أو <b>استيراد PDF</b>.
+      </div>
+    </div>
+    <div class="cn-fab">
+      <button class="primary" id="newNoteBtn">＋ دفتر جديد</button>
+      <button id="importFileBtn">📎 استيراد صورة / PDF</button>
+      <input type="file" id="fileInput" accept="image/*,application/pdf" style="display:none;" />
+    </div>
+  </div>
+  <!-- ==================== 3. COLLANOTE EDITOR (WITH FULLSCREEN BUTTON) ==================== -->
+  <div id="editorView" class="view">
+    <div class="tool-fab-wrapper" id="toolFabWrapper">
+      <div class="quick-row">
+        <button class="tool-fab-btn" id="toolFabBtn" title="الأدوات">🧰</button>
+        <div class="quick-tools" id="quickTools">
+          <button class="active" data-tool="pen" title="قلم">✏️</button>
+          <button data-tool="eraser" title="ممحاة">🧽</button>
+          <button data-tool="pan" title="سكرول">✋</button>
+          <button data-act="undo" title="تراجع">↶</button>
+          <button data-act="redo" title="إعادة">↷</button>
+          <button id="quickFullBtn" title="فتح الشاشة كلها">⛶</button>
+          <span class="drag-grip" id="dragGrip" title="اسحب لتحريك الشريط">⠿</span>
+        </div>
+      </div>
+      <div class="tool-drawer collapsed" id="toolDrawer">
+        <div class="drawer-sec">
+          <div class="drawer-row">
+            <button id="backHomeBtn">↩ المكتبة</button>
+            <input id="docTitleInput" class="inp" style="flex:1;min-width:0;" value="دفتر جديد" />
+          </div>
+        </div>
+        <div class="drawer-sec">
+          <div class="drawer-row">
+            <button id="toolPen" class="icon-btn active" title="قلم">✏️</button>
+            <button id="toolMarker" class="icon-btn" title="ماركر">🖍</button>
+            <button id="toolHighlighter" class="icon-btn" title="هايلايتر">✨</button>
+            <button id="toolShade" class="icon-btn" title="تظليل مستطيل">🟨</button>
+            <button id="toolLine" class="icon-btn" title="خط">📏</button>
+            <button id="toolRect" class="icon-btn" title="مستطيل">▭</button>
+            <button id="toolEraser" class="icon-btn" title="ممحاة">🧽</button>
+            <button id="toolText" class="icon-btn" title="نص">T</button>
+            <button id="toolTape" class="icon-btn" title="إخفاء Active Recall">🩹</button>
+            <button id="toolSticky" class="icon-btn" title="ملحوظة لاصقة">📌</button>
+            <button id="toolLaser" class="icon-btn" title="ليزر">🔴</button>
+            <button id="toolPan" class="icon-btn" title="تحريك">✋</button>
+            <button id="palmToggle" class="icon-btn" title="القلم فقط">🖐️</button>
+          </div>
+        </div>
+        <div class="drawer-sec">
+          <div class="drawer-row">
+            <div class="color-dot active" data-color="#0f172a" style="background:#0f172a"></div>
+            <div class="color-dot" data-color="#2563eb" style="background:#2563eb"></div>
+            <div class="color-dot" data-color="#dc2626" style="background:#dc2626"></div>
+            <div class="color-dot" data-color="#16a34a" style="background:#16a34a"></div>
+            <div class="color-dot" data-color="#facc15" style="background:#facc15"></div>
+            <input type="color" id="customColor" style="width:26px;height:26px;border:none;background:none;padding:0;" />
+          </div>
+        </div>
+        <div class="drawer-sec">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;" class="muted"><span>السُمك</span><span id="sizeVal" class="num">3</span></div>
+          <input type="range" id="sizeSlider" min="1" max="36" value="3" style="width:100%;accent-color:var(--accent);" />
+        </div>
+        <div class="drawer-sec">
+          <div class="drawer-row">
+            <button id="undoBtn" class="icon-btn">↶</button>
+            <button id="redoBtn" class="icon-btn">↷</button>
+            <button id="clearPageBtn" class="icon-btn danger">🗑️</button>
+            <button id="addPageBtn" class="primary">＋ صفحة</button>
+            <button id="exportImgBtn">💾 حفظ</button>
+          </div>
+        </div>
+        <div class="drawer-sec">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;" class="muted">
+            <span>العلامات</span>
+            <button id="toggleBookmarkBtn" style="padding:3px 8px;font-size:10.5px;">🔖 علّم الصفحة</button>
+          </div>
+          <div id="bookmarksList" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+        </div>
+        <div class="drawer-sec">
+          <div class="drawer-row">
+            <button id="zenBtn" class="primary" style="flex:1;">⛶ فتح الشاشة كلها</button>
+            <button id="openCalcBtn" class="icon-btn">🧮</button>
+            <button id="goScheduleBtn" class="icon-btn">📅</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="editor-stage" id="editorStage"><div class="pages-container" id="pagesContainer"></div></div>
+    <div class="page-pill" style="display:flex;align-items:center;gap:6px;">
+      <button id="prevPageBtn" title="الصفحة السابقة" style="padding:2px 7px;min-width:26px;font-size:13px;border-radius:999px;">‹</button>
+      <span id="pageInfo" class="num" title="اضغط للانتقال إلى صفحة" style="cursor:pointer;">صفحة 1 من 1</span>
+      <button id="nextPageBtn" title="الصفحة التالية" style="padding:2px 7px;min-width:26px;font-size:13px;border-radius:999px;">›</button>
+    </div>
+    <div class="zoom-pill">
+      <button id="zoomOutBtn">−</button>
+      <span id="zoomVal" class="num" style="min-width:42px;text-align:center;font-size:12px;font-weight:700;">100%</span>
+      <button id="zoomInBtn">＋</button>
+      <button id="fitWidthBtn" style="width:auto;padding:0 8px;border-radius:14px;font-size:11px;">ملاءمة</button>
+    </div>
+    <canvas id="laserCanvas" class="laser-canvas"></canvas>
+    <div id="pdfLoading" class="pdf-loading"><div style="font-size:28px;">⏳</div><div id="pdfLoadingText">جاري تحميل الملف...</div><button id="pdfLoadingClose" style="display:none;margin-top:8px;">✕ إغلاق</button></div>
+  </div>
+  <!-- ==================== 4. STUDY WITH ME (FIXED + LOCAL MP4 + EXTERNAL LINK) ==================== -->
+  <div id="swmView" class="view">
+    <div class="scroll-pane">
+      <div class="card" style="padding:14px;">
+        <!-- Top Clean Controls: 4 Built-in Scenes + Local Video + Pin + Fullscreen -->
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span style="font-size:15px;font-weight:800;margin-left:4px;">🎥 Study With Me</span>
+            <button class="swm-scene-btn active" data-swm-scene="rain">🌧️ أمطار</button>
+            <button class="swm-scene-btn" data-swm-scene="cafe">☕ كافيه</button>
+            <button class="swm-scene-btn" data-swm-scene="fire">🔥 دفاية</button>
+            <button class="swm-scene-btn" data-swm-scene="dawn">🌅 فجر</button>
+            <button id="swmAutoBtn" class="swm-scene-btn" title="يختار المشهد الأنسب لوقت اليوم تلقائياً">✨ ذكي</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <label style="cursor:pointer;background:var(--surface-2);border:1px solid var(--border);padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700;">
+              📂 فيديو من جهازك
+              <input id="localVidInput" type="file" accept="video/*" style="display:none;" />
+            </label>
+            <button id="swmPinBtn" style="font-size:12px;padding:6px 10px;border-radius:10px;">📌 ثبّت مصغّر</button>
+            <button id="swmFullBtn" class="primary" style="font-size:12px;padding:6px 12px;border-radius:10px;">⛶ تكبير الشاشة</button>
+          </div>
+        </div>
+
+        <!-- YouTube Player: available when this file is hosted on HTTPS -->
+        <div id="swmYoutubeControls" class="card" style="margin:12px 0;padding:12px;">
+          <strong style="font-size:13px;width:100%;">▶️ تشغيل فيديو YouTube</strong>
+          <input id="swmYoutubeUrl" type="url" inputmode="url" autocomplete="url"
+            placeholder="الصق رابط YouTube: watch / youtu.be / live / shorts / playlist"
+            aria-label="رابط فيديو يوتيوب" />
+          <button id="swmYoutubeLoad" class="primary">تشغيل داخل التطبيق</button>
+          <button id="swmYoutubeOpen" type="button">فتح في YouTube ↗</button>
+          <div id="swmYoutubeStatus" role="status">لو الملف مفتوح بـ file:// سيتم توجيهك إلى YouTube مباشرة؛ الاستضافة على HTTPS تتيح تجربة التضمين لكنها لا تضمن كل الفيديوهات.</div>
+          <div id="swmYoutubeFallback" hidden>
+            <b>التشغيل داخل الصفحة غير متاح لهذا الفيديو أو لهذا السياق.</b>
+            <div>قد يكون السبب منع التضمين من صاحب الفيديو، أو خطأ 153، أو قيود المتصفح. لا يمكن للتطبيق تجاوز منع التضمين.</div>
+            <button id="swmYoutubeFallbackOpen" class="primary" style="margin-top:7px;">فتح الفيديو في تطبيق / موقع YouTube</button>
+          </div>
+        </div>
+        <!-- Full-Width Always-Working Display Video Stage -->
+        <div id="swmStageWrap">
+          <canvas id="swmCanvas" width="1280" height="720" style="width:100%;height:100%;display:block;"></canvas>
+          <div id="swmYoutubeHost" aria-label="مشغل YouTube" style="display:none;"></div>
+          <video id="localVideo" controls playsinline style="display:none;width:100%;height:100%;background:#000;"></video>
+          <!-- Floating Buddy Bubble (Top Corner — appears automatically every 5 min) -->
+          <div id="swmBuddyFloat" aria-live="polite">
+            <span style="font-size:20px;line-height:1;">🦊</span>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:10.5px;color:#93c5fd;font-weight:700;margin-bottom:2px;">صاحبك أثناء الجلسة</div>
+              <div id="swmBuddyMsg" style="font-size:12px;line-height:1.45;">مستعد نبدأ؟ ظبّط الوقت واضغط ابدأ 🔥</div>
+            </div>
+            <button id="swmBuddyClose" class="swm-buddy-close" title="إخفاء">✕</button>
+          </div>
+          <!-- Integrated On-Video Pomodoro & Built-in Scene Sound Controls -->
+          <div class="swm-overlay-bar">
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <button id="swmPlayBtn" class="swm-ctrl-btn primary">▶️ ابدأ</button>
+              <button id="swmResetBtn" class="swm-ctrl-btn" title="إعادة ضبط">↺</button>
+              <button id="swmMinus5Btn" class="swm-ctrl-btn num" title="نقص 5 دقائق">−5د</button>
+              <button id="swmPlus5Btn" class="swm-ctrl-btn num" title="زود 5 دقائق">+5د</button>
+              <button class="swm-ctrl-btn num swm-pre" data-min="15">15د</button>
+              <button class="swm-ctrl-btn num swm-pre" data-min="25">25د</button>
+              <button class="swm-ctrl-btn num swm-pre" data-min="50">50د</button>
+              <button class="swm-ctrl-btn num swm-pre" data-min="120">2س</button>
+              <button id="swmBreakBtn" class="swm-ctrl-btn" title="تبديل لجلسة البريك المخصصة">☕ بريك</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <button id="swmSoundBtn" class="swm-ctrl-btn">🔇 صوت الأمطار</button>
+              <input id="swmVolSlider" type="range" min="0" max="100" value="45" title="مستوى الصوت" style="width:76px;accent-color:var(--accent);" />
+              <button id="swmCheerBtn" class="swm-ctrl-btn" title="رسالة تشجيع">💬</button>
+              <button id="swmExitFullBtn" class="swm-ctrl-btn" style="display:none;">✕ تصغير</button>
+            </div>
+          </div>
+        </div>
+        <div id="swmStatusLine" class="muted" style="font-size:11.5px;margin-top:9px;">
+          ✨ العرض الحي شغال دايماً أوفلاين وأونلاين بصوت <b>أمطار / كافيه / دفاية / فجر</b> مدمج، وتقدر تعدّل وقت البومودورو مباشرة من تحت الفيديو.
+        </div>
+      </div>
+      <!-- Compact Quick Scratchpad Below Video -->
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <h3 style="margin:0;font-size:14px;">📝 ملاحظات سريعة أثناء الجلسة</h3>
+          <button id="addNoteTaskBtn" class="primary" style="font-size:12px;padding:6px 12px;">+ حوّل آخر سطر لمهمة في الجدول</button>
+        </div>
+        <textarea id="scratchpad" rows="3" class="inp" placeholder="اكتب هنا القوانين أو أرقام المسائل..." style="width:100%;resize:vertical;"></textarea>
+      </div>
+    </div>
+  </div>
+  <!-- ==================== 5. FUN, RELAX & COMFORT VIEW ==================== -->
+  <div id="funView" class="view">
+    <div class="scroll-pane">
+      <div class="grid-3">
+        <!-- Audio Mixer -->
+        <div class="card" style="margin:0;display:flex;flex-direction:column;gap:10px;">
+          <h3 style="margin:0;font-size:15px;">🎧 ميكسر الأصوات المريحة</h3>
+          <div id="mixerList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="mixCozyBtn" class="primary">خلطة مطر + كافيه</button>
+            <button id="mixNightBtn">ليل هادي</button>
+            <button id="muteAllBtn" class="danger">كتم الكل</button>
+          </div>
+          <div style="margin-top:4px;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;">
+              <span>🕯️ إضاءة ليلية دافئة (راحة العين)</span>
+              <span id="warmthVal" class="muted num">0%</span>
+            </div>
+            <input id="warmthSlider" type="range" min="0" max="45" value="0" style="width:100%;accent-color:#f59e0b;" />
+          </div>
+        </div>
+        <!-- Mini Memory Game -->
+        <div class="card" style="margin:0;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="margin:0;font-size:15px;">🎮 لعبة تنشيط المخ</h3>
+            <button id="newGameBtn" class="primary" style="padding:5px 9px;font-size:11px;">جديدة</button>
+          </div>
+          <div id="memGrid" class="mem-grid"></div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;" class="muted num">
+            <span id="memMoves">الحركات: 0</span>
+            <span id="memPairs">التطابق: 0/6</span>
+          </div>
+        </div>
+        <!-- Shop & Breathing -->
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card" style="margin:0;display:flex;flex-direction:column;gap:8px;">
+            <h3 style="margin:0;font-size:14.5px;">🛍️ متجر مكافآت صاحبك</h3>
+            <div id="shopList" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+          <div class="card" style="margin:0;text-align:center;">
+            <h3 style="margin:0 0 6px;font-size:14.5px;">🌬️ تنفس 4-7-8</h3>
+            <div id="breatheOrb" class="breathe-orb">ابدأ</div>
+            <button id="breatheBtn">ابدأ / إيقاف</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ==================== 6. STATS & BADGES VIEW ==================== -->
+  <div id="statsView" class="view">
+    <div class="scroll-pane">
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="card" style="margin:0;">
+          <h3 style="margin:0 0 10px;font-size:14px;">الدقائق المنجزة مقابل المتبقية</h3>
+          <div class="chart-wrap"><canvas id="chartSubjects"></canvas></div>
+        </div>
+        <div class="card" style="margin:0;">
+          <h3 style="margin:0 0 10px;font-size:14px;">إنجاز الماث والكيمستري</h3>
+          <div class="chart-wrap"><canvas id="chartGoal"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:14px;">🏆 الشارات والإنجازات</h3>
+        <div id="badgesGrid" class="grid-4"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Calculator Floating Widget -->
+  <div id="calcWidget" class="side-widget">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">
+      <span>🧮 الآلة الحاسبة</span>
+      <button class="icon-btn" style="width:28px;height:28px;font-size:13px;" id="closeCalcBtn">✕</button>
+    </div>
+    <input id="calcDisplay" class="calc-display" readonly value="0" />
+    <div class="calc-grid">
+      <button data-c="7">7</button><button data-c="8">8</button><button data-c="9">9</button><button data-c="/">÷</button>
+      <button data-c="4">4</button><button data-c="5">5</button><button data-c="6">6</button><button data-c="*">×</button>
+      <button data-c="1">1</button><button data-c="2">2</button><button data-c="3">3</button><button data-c="-">−</button>
+      <button data-c="C">C</button><button data-c="0">0</button><button data-c="=" class="primary">=</button><button data-c="+">+</button>
+    </div>
+  </div>
+  <!-- Modals -->
+  <div id="newNoteModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>إنشاء دفتر جديد</h3>
+      <div class="field"><label>اسم الدفتر</label><input id="newTitle" class="inp" value="دفتر جديد" /></div>
+      <div class="field"><label>التصنيف</label><select id="newCategory" class="inp"><option value="note">ملحوظة</option><option value="planner">خطة</option></select></div>
+      <div class="field"><label>الورق</label><select id="newPaper" class="inp"><option value="lined">مسطر</option><option value="grid">مربعات</option><option value="dotted">منقط</option><option value="blank">سادة</option></select></div>
+      <div class="modal-actions"><button id="cancelNewBtn">إلغاء</button><button id="confirmNewBtn" class="primary">إنشاء</button></div>
+    </div>
+  </div>
+  <div id="taskModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="taskModalTitle">مهمة جديدة</h3>
+      <input type="hidden" id="tId" />
+      <div class="field"><label>اسم المهمة</label><input id="tTitle" class="inp" /></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="field"><label>المادة</label><select id="tSubj" class="inp"><option>Math</option><option>Chemistry</option><option>Physics</option><option>Arabic</option><option>غير مصنّف</option></select></div>
+        <div class="field"><label>المدة (دقيقة)</label><input id="tDur" type="number" min="1" value="60" class="inp num" /></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="field"><label>التاريخ</label><input id="tDate" type="date" value="2026-12-23" class="inp num" /></div>
+        <div class="field"><label>المصدر</label><input id="tSource" class="inp" /></div>
+      </div>
+      <div class="modal-actions"><button id="cancelTaskBtn">إلغاء</button><button id="saveTaskBtn" class="primary">حفظ</button></div>
+    </div>
+  </div>
+  <div id="dialogModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="dialogTitle">تأكيد</h3>
+      <div id="dialogMsg" class="muted" style="font-size:13px;"></div>
+      <input id="dialogInput" class="inp" style="display:none;" />
+      <div class="modal-actions"><button id="dialogCancel">إلغاء</button><button id="dialogOk" class="primary">تأكيد</button></div>
+    </div>
+  </div>
+  <div id="toast" class="toast">تم</div>
+<div id="nightWarmthOverlay"></div>
+  <div id="cmdBackdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="أوامر سريعة">
+    <div class="cmd-panel">
+      <input id="cmdInput" class="cmd-input" type="text" placeholder="ابحث عن أمر... (مثال: مطر، شاشة كاملة، بومودورو، ثيم)" autocomplete="off" />
+      <div id="cmdList" class="cmd-list"></div>
+    </div>
+  </div>
+  <div id="miniSwmDock" aria-label="مشغل Study With Me عائم">
+    <div id="miniSwmHead">
+      <span id="miniSwmTitle">🎥 Study With Me</span>
+      <div style="display:flex;gap:4px;">
+        <button id="miniSwmReturn" style="padding:2px 6px;font-size:11px;border-radius:6px;" title="إرجاع الفيديو للمشغل الرئيسي">↩</button>
+        <button id="miniSwmCollapse" style="padding:2px 6px;font-size:11px;border-radius:6px;" title="تصغير/تكبير">−</button>
+        <button id="miniSwmClose" style="padding:2px 6px;font-size:11px;border-radius:6px;" title="إغلاق">✕</button>
+      </div>
+    </div>
+    <div id="miniSwmStage">
+      <canvas id="miniSwmCanvas" width="480" height="270" style="width:100%;height:100%;display:block;"></canvas>
+      <video id="miniSwmVideo" controls playsinline style="display:none;width:100%;height:100%;background:#000;"></video>
+    </div>
+  </div>
+  <div id="geminiModal" class="cmd-backdrop" style="z-index:10050;" role="dialog" aria-modal="true" aria-label="ملخص جاهز لـ Gemini">
+    <div class="cmd-panel" style="padding:16px;display:flex;flex-direction:column;gap:10px;max-width:580px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <h3 style="margin:0;font-size:15px;">🤖 ابعت تحديثك لـ Gemini</h3>
+          <div class="muted" style="font-size:11.5px;">انسخ الملخص ده وابعتهولي في الشات وهرتّب لك الجدول فورًا.</div>
+        </div>
+        <button id="geminiCloseBtn" style="padding:4px 9px;font-size:12px;">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="gem-mood" data-mood="تعبان وعايز أخفف الجدول النهارده" style="font-size:11px;padding:4px 9px;">😴 تعبان / خففلي</button>
+        <button class="gem-mood" data-mood="جاهز ومرتاح وعايز خطة واضحة لليوم" style="font-size:11px;padding:4px 9px;">⚡ جاهز</button>
+        <button class="gem-mood" data-mood="عايز أركز على مادة واحدة أخلصها" style="font-size:11px;padding:4px 9px;">🎯 تركيز مادة</button>
+      </div>
+      <input id="geminiNoteInp" class="inp" type="text" placeholder="اكتب أي ملاحظة لـ Gemini (اختياري)..." style="font-size:12.5px;" />
+      <textarea id="geminiSummaryBox" rows="9" readonly class="inp" style="width:100%;font-size:12px;line-height:1.55;resize:vertical;font-family:inherit;"></textarea>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button id="geminiRefreshBtn" style="font-size:12px;padding:7px 12px;">↻ تحديث</button>
+        <button id="geminiCopyBtn" class="primary" style="font-size:12.5px;padding:7px 16px;">📋 نسخ الملخص لـ Gemini</button>
+      </div>
+    </div>
+  </div>
+<script>
+// ==================== SETUP & SHARED HELPERS ====================
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+const DEFAULT_TASKS = [{"id": "1", "subject": "Arabic", "title": "درس 4.1 — المهمة الأولى", "day": "السبت", "date": "2026-12-19", "duration": 44, "source": "محمد صلاح / الامتحان", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "2", "subject": "Arabic", "title": "درس 4.1 — المهمة الثانية", "day": "السبت", "date": "2026-12-19", "duration": 16, "source": "محمد صلاح / الامتحان", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "3", "subject": "Arabic", "title": "درس 4.1 — المهمة الثالثة", "day": "السبت", "date": "2026-12-19", "duration": 72, "source": "محمد صلاح / الامتحان", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "4", "subject": "Chemistry", "title": "شرح الدرس — الجزء الأول من أربعة", "day": "السبت", "date": "2026-12-19", "duration": 120, "source": "جوزيف عادل / المعاصر", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "5", "subject": "Chemistry", "title": "شرح الدرس — الجزء الثاني من أربعة", "day": "السبت", "date": "2026-12-19", "duration": 120, "source": "جوزيف عادل / المعاصر", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "6", "subject": "Arabic", "title": "درس 4.1 — المهمة الرابعة", "day": "الأحد", "date": "2026-12-20", "duration": 25, "source": "محمد صلاح / الامتحان", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "7", "subject": "Arabic", "title": "درس 4.1 — المهمة الخامسة", "day": "الأحد", "date": "2026-12-20", "duration": 56, "source": "محمد صلاح / الامتحان", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "8", "subject": "Chemistry", "title": "شرح الدرس — الجزء الثالث من أربعة", "day": "الأحد", "date": "2026-12-20", "duration": 120, "source": "جوزيف عادل / المعاصر", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "9", "subject": "Chemistry", "title": "شرح الدرس — الجزء الرابع من أربعة", "day": "الأحد", "date": "2026-12-20", "duration": 30, "source": "جوزيف عادل / المعاصر", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "10", "subject": "Chemistry", "title": "حصة 3 — شرح الجزء الأول من أربعة", "day": "الجمعة", "date": "2026-12-25", "duration": 120, "source": "جوزيف عادل / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "14", "subject": "Math", "title": "حصة 3 — شرح الجزء الأول", "day": "الأحد", "date": "2026-12-20", "duration": 114, "source": "محمد كيلاني / المعاصر", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "15", "subject": "Math", "title": "حصة 3 — شرح الجزء الثاني", "day": "الأحد", "date": "2026-12-20", "duration": 116, "source": "محمد كيلاني / المعاصر", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "16", "subject": "Physics", "title": "Lesson 3 — شرح الجزء الأول", "day": "الثلاثاء", "date": "2026-12-29", "duration": 120, "source": "عمر خالد رعية / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "17", "subject": "Physics", "title": "Lesson 3 — شرح الجزء الثاني", "day": "الثلاثاء", "date": "2026-12-29", "duration": 10, "source": "عمر خالد رعية / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "21", "subject": "Math", "title": "حصة 3 — Summary", "day": "الإثنين", "date": "2026-12-21", "duration": 16, "source": "محمد كيلاني / المعاصر", "done": true, "sharhDone": true, "halDone": true, "notes": ""}, {"id": "22", "subject": "Math", "title": "حصة 4 — شرح الجزء الأول", "day": "الثلاثاء", "date": "2026-12-29", "duration": 86, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "23", "subject": "Physics", "title": "Lesson 3 — Summary", "day": "الاثنين", "date": "2026-12-28", "duration": 85, "source": "عمر خالد رعية / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "24", "subject": "Physics", "title": "Lesson 4 — شرح الجزء الأول", "day": "الأحد", "date": "2026-12-27", "duration": 97, "source": "عمر خالد رعية / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "25", "subject": "غير مصنّف", "title": "tmxs8hk4qomj7 — مراجعة 390 (الجزء الأول)", "day": "الخميس", "date": "2026-12-31", "duration": 195, "source": "مراجعة 390 (غير مصنف)", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "26", "subject": "Chemistry", "title": "حصة 3 — شرح الجزء الثاني من أربعة", "day": "السبت", "date": "2026-12-26", "duration": 120, "source": "جوزيف عادل / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "32", "subject": "Math", "title": "حصة 4 — شرح الجزء الثاني", "day": "الخميس", "date": "2026-12-31", "duration": 71, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "33", "subject": "Math", "title": "حصة 4 — شرح الجزء الثالث", "day": "الأحد", "date": "2026-12-27", "duration": 51, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "34", "subject": "Math", "title": "حصة 4 — شرح الجزء الرابع", "day": "الخميس", "date": "2026-12-31", "duration": 26, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "35", "subject": "Math", "title": "حصة 4 — Summary", "day": "الأربعاء", "date": "2026-12-30", "duration": 19, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "36", "subject": "Physics", "title": "Lesson 4 — شرح الجزء الثاني", "day": "الأحد", "date": "2026-12-27", "duration": 90, "source": "عمر خالد رعية / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "42", "subject": "Math", "title": "حصة 5 — شرح الجزء الأول", "day": "الأحد", "date": "2026-12-27", "duration": 120, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "43", "subject": "Math", "title": "حصة 5 — شرح الجزء الثاني", "day": "الثلاثاء", "date": "2026-12-29", "duration": 5, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "44", "subject": "Math", "title": "حصة 5 — شرح الجزء الثالث", "day": "الأربعاء", "date": "2026-12-30", "duration": 100, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "45", "subject": "Physics", "title": "Lesson 4 — شرح الجزء الثالث", "day": "الثلاثاء", "date": "2026-12-29", "duration": 90, "source": "عمر خالد رعية / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "46", "subject": "Physics", "title": "Lesson 4 — شرح الجزء الرابع", "day": "الجمعة", "date": "2026-12-25", "duration": 95, "source": "عمر خالد رعية / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "47", "subject": "Chemistry", "title": "حصة 3 — شرح الجزء الثالث من أربعة", "day": "السبت", "date": "2026-12-26", "duration": 120, "source": "جوزيف عادل / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "48", "subject": "Chemistry", "title": "حصة 3 — شرح الجزء الرابع من أربعة", "day": "السبت", "date": "2026-12-26", "duration": 30, "source": "جوزيف عادل / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "50", "subject": "Math", "title": "حصة 5 — شرح الجزء الرابع", "day": "الاثنين", "date": "2026-12-28", "duration": 100, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "51", "subject": "Physics", "title": "مراجعة شابتر 1 — الجزء الأول من اثنين", "day": "الخميس", "date": "2026-12-31", "duration": 90, "source": "مراجعة شابتر 1+2 / فيزياء", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "52", "subject": "Physics", "title": "مراجعة شابتر 1 — الجزء الثاني من اثنين", "day": "السبت", "date": "2026-12-26", "duration": 90, "source": "مراجعة شابتر 1+2 / فيزياء", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "53", "subject": "غير مصنّف", "title": "tmxs8hk4q7copq — مراجعة 390 (الجزء الثاني)", "day": "السبت", "date": "2026-12-26", "duration": 195, "source": "مراجعة 390 (غير مصنف)", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "59", "subject": "Math", "title": "حصة 5 — Summary", "day": "الاثنين", "date": "2026-12-28", "duration": 19, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "60", "subject": "Math", "title": "حصة 6 — شرح الجزء الأول", "day": "الثلاثاء", "date": "2026-12-29", "duration": 58, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "61", "subject": "Math", "title": "حصة 6 — شرح الجزء الثاني", "day": "الأحد", "date": "2026-12-27", "duration": 18, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "62", "subject": "Math", "title": "حصة 6 — شرح الجزء الثالث", "day": "الاثنين", "date": "2026-12-28", "duration": 37, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "63", "subject": "Math", "title": "حصة 6 — شرح الجزء الرابع", "day": "الأربعاء", "date": "2026-12-30", "duration": 62, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "64", "subject": "Physics", "title": "مراجعة شابتر 2 — الجزء الأول من اثنين", "day": "الأربعاء", "date": "2026-12-30", "duration": 90, "source": "مراجعة شابتر 1+2 / فيزياء", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "65", "subject": "Physics", "title": "مراجعة شابتر 2 — الجزء الثاني من اثنين", "day": "الجمعة", "date": "2026-12-25", "duration": 90, "source": "مراجعة شابتر 1+2 / فيزياء", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "u_1797855207316_105", "subject": "Arabic", "title": "محاضرة اربعة واحد الاسبوع الثاني", "duration": 362, "day": "الخميس", "date": "2026-12-24", "source": "", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "m7_1", "subject": "Math", "title": "حصة 7 — شرح وحل", "day": "الخميس", "date": "2026-12-31", "duration": 142, "source": "محمد كيلاني / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": ""}, {"id": "c4_1", "subject": "Chemistry", "title": "حصة 4 — شرح الجزء الأول من أربعة (افتراضي)", "day": "", "date": "", "duration": 120, "source": "جوزيف عادل / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": "", "archived": true}, {"id": "c4_2", "subject": "Chemistry", "title": "حصة 4 — شرح الجزء الثاني من أربعة (افتراضي)", "day": "", "date": "", "duration": 120, "source": "جوزيف عادل / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": "", "archived": true}, {"id": "c4_3", "subject": "Chemistry", "title": "حصة 4 — شرح الجزء الثالث من أربعة (افتراضي)", "day": "", "date": "", "duration": 120, "source": "جوزيف عادل / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": "", "archived": true}, {"id": "c4_4", "subject": "Chemistry", "title": "حصة 4 — شرح الجزء الرابع من أربعة (افتراضي)", "day": "", "date": "", "duration": 30, "source": "جوزيف عادل / المعاصر", "done": false, "sharhDone": false, "halDone": false, "notes": "", "archived": true}, {"id": "en_1", "subject": "English", "title": "شرح الجرامر على اليوتيوب (موعد ثابت)", "duration": 90, "date": "2026-12-24", "day": "الخميس", "source": "مراجعة ثالثة ثانوي", "done": false, "sharhDone": false, "halDone": false, "fixedDate": true}, {"id": "en_2", "subject": "English", "title": "ورشة حل على الجرامر على المنصة (موعد ثابت)", "duration": 60, "date": "2026-12-24", "day": "الخميس", "source": "مراجعة ثالثة ثانوي", "done": false, "sharhDone": false, "halDone": false, "fixedDate": true}, {"id": "en_3", "subject": "English", "title": "مراجعة نصف الكلمات على اليوتيوب (موعد ثابت)", "duration": 90, "date": "2026-12-26", "day": "السبت", "source": "مراجعة ثالثة ثانوي", "done": false, "sharhDone": false, "halDone": false, "fixedDate": true}, {"id": "en_4", "subject": "English", "title": "ورشة حل على الكلمات على المنصة (موعد ثابت)", "duration": 60, "date": "2026-12-27", "day": "الأحد", "source": "مراجعة ثالثة ثانوي", "done": false, "sharhDone": false, "halDone": false, "fixedDate": true}, {"id": "en_5", "subject": "English", "title": "فرم ال Skills (موعد ثابت)", "duration": 90, "date": "2026-12-28", "day": "الاثنين", "source": "مراجعة ثالثة ثانوي", "done": false, "sharhDone": false, "halDone": false, "fixedDate": true}, {"id": "en_6", "subject": "English", "title": "فرم ال Story (موعد ثابت)", "duration": 90, "date": "2026-12-29", "day": "الثلاثاء", "source": "مراجعة ثالثة ثانوي", "done": false, "sharhDone": false, "halDone": false, "fixedDate": true}, {"id": "en_7", "subject": "English", "title": "ورشة حل على المقالي (موعد ثابت)", "duration": 60, "date": "2026-12-30", "day": "الأربعاء", "source": "مراجعة ثالثة ثانوي", "done": false, "sharhDone": false, "halDone": false, "fixedDate": true}, {"id": "ar_13", "subject": "Arabic", "title": "المحاضرة 13 (مدة افتراضية قابلة للتعديل)", "duration": 120, "date": "2026-12-24", "day": "الخميس", "source": "عربي — قبل الثلاثاء", "done": false, "sharhDone": false, "halDone": false}, {"id": "ar_14", "subject": "Arabic", "title": "المحاضرة 14 (مدة افتراضية قابلة للتعديل)", "duration": 120, "date": "2026-12-24", "day": "الخميس", "source": "عربي — قبل الثلاثاء", "done": false, "sharhDone": false, "halDone": false}, {"id": "ar_15", "subject": "Arabic", "title": "المحاضرة 15 (مدة افتراضية قابلة للتعديل)", "duration": 120, "date": "2026-12-24", "day": "الخميس", "source": "عربي — قبل الثلاثاء", "done": false, "sharhDone": false, "halDone": false}, {"id": "ph_rev_1", "subject": "Physics", "title": "مراجعة فيزياء (7 ساعات) — الجزء 1 من 4", "duration": 120, "date": "2026-12-31", "day": "الخميس", "source": "مراجعة فيزياء شاملة", "done": false, "sharhDone": false, "halDone": false}, {"id": "ph_rev_2", "subject": "Physics", "title": "مراجعة فيزياء (7 ساعات) — الجزء 2 من 4", "duration": 120, "date": "2026-12-30", "day": "الأربعاء", "source": "مراجعة فيزياء شاملة", "done": false, "sharhDone": false, "halDone": false}, {"id": "ph_rev_3", "subject": "Physics", "title": "مراجعة فيزياء (7 ساعات) — الجزء 3 من 4", "duration": 120, "date": "2026-12-28", "day": "الاثنين", "source": "مراجعة فيزياء شاملة", "done": false, "sharhDone": false, "halDone": false}, {"id": "ph_rev_4", "subject": "Physics", "title": "مراجعة فيزياء (7 ساعات) — الجزء 4 من 4", "duration": 60, "date": "2026-12-27", "day": "الأحد", "source": "مراجعة فيزياء شاملة", "done": false, "sharhDone": false, "halDone": false}, {"id": "chem_cs2_1", "subject": "Chemistry", "title": "Class Sheet — Lesson 2 (الجزء 1 من 3)", "duration": 120, "date": "2026-12-24", "day": "الخميس", "source": "جوزيف عادل / كلاس شيت ليسون 2", "done": true, "sharhDone": true, "halDone": true}, {"id": "chem_cs2_2", "subject": "Chemistry", "title": "Class Sheet — Lesson 2 (الجزء 2 من 3 — الباقي ~25د)", "duration": 25, "date": "2026-12-24", "day": "الخميس", "source": "جوزيف عادل / كلاس شيت ليسون 2", "done": true, "sharhDone": true, "halDone": true}, {"id": "chem_cs2_3", "subject": "Chemistry", "title": "Class Sheet — Lesson 2 (الجزء 3 من 3)", "duration": 150, "date": "2026-12-25", "day": "الجمعة", "source": "جوزيف عادل / كلاس شيت ليسون 2", "done": false, "sharhDone": false, "halDone": false}];
+const STORE_TASKS = 'study_comp_tasks_v6', STORE_META = 'study_comp_meta_v1', STORE_SCRATCH_NOTES = 'study_comp_notes_v1';
+const THEMES = ['midnight', 'lofi', 'cozy', 'forest', 'day'];
+const DAY_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+function loadJ(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } }
+function saveJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2500); }
+function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function fmtMin(m) { const x = Math.max(0, Math.round(m)); const h = Math.floor(x / 60), r = x % 60; return !h ? `${r}د` : (!r ? `${h}س` : `${h}س ${r}د`); }
+function dayFromDate(d) { if (!d) return ''; const p = d.split('-').map(Number); return p.length === 3 ? DAY_AR[new Date(p[0], p[1]-1, p[2]).getDay()] : ''; }
+let dialogCb = null;
+function openDialog({ title, msg, input = false, onOk }) {
+  document.getElementById('dialogTitle').textContent = title;
+  document.getElementById('dialogMsg').textContent = msg || '';
+  const inp = document.getElementById('dialogInput'); inp.style.display = input ? 'block' : 'none'; inp.value = '';
+  dialogCb = () => onOk(input ? inp.value : true);
+  document.getElementById('dialogModal').classList.add('open');
+  if (input) setTimeout(() => inp.focus(), 50);
+}
+document.getElementById('dialogCancel').onclick = () => document.getElementById('dialogModal').classList.remove('open');
+document.getElementById('dialogOk').onclick = () => { if (dialogCb) dialogCb(); document.getElementById('dialogModal').classList.remove('open'); };
+const meta = loadJ(STORE_META, { xp: 0, coins: 30, sessions: 0, theme: 'midnight', avatar: '🦊' });
+let tasks = loadJ(STORE_TASKS, null) || JSON.parse(JSON.stringify(DEFAULT_TASKS));
+tasks = tasks.map(t => ({ ...t, duration: Number(t.duration) || 30, done: !!t.done, sharhDone: t.sharhDone ?? !!t.done, halDone: t.halDone ?? !!t.done }));
+let speed = 1.5, rescueOnly = false, dragTaskId = null;
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  meta.theme = t; saveJ(STORE_META, meta);
+  if (document.getElementById('statsView').classList.contains('active')) renderStats();
+}
+applyTheme(meta.theme || 'midnight');
+document.getElementById('themeBtn').onclick = () => { applyTheme(THEMES[(THEMES.indexOf(meta.theme) + 1) % THEMES.length]); showToast('تم تغيير الثيم'); };
+function addReward(xp, coins, msg) {
+  meta.xp += xp; meta.coins += coins; saveJ(STORE_META, meta);
+  updateMetaUI();
+  if (msg) showToast(`${msg} (+${xp} XP / +${coins} 🪙)`);
+  try { confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } }); } catch {}
+}
+function updateMetaUI() {
+  document.getElementById('hdrLv').textContent = `Lv.${Math.floor(meta.xp / 100) + 1}`;
+  document.getElementById('hdrCoins').textContent = `🪙 ${meta.coins}`;
+  document.getElementById('buddyAvatar').textContent = meta.avatar || '🦊';
+}
+updateMetaUI();
+function switchView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === id || (id === 'editorView' && t.dataset.view === 'homeView')));
+  if (id !== 'editorView') document.body.classList.remove('cn-fullscreen');
+  if (id === 'scheduleView') renderSchedule();
+  if (id === 'homeView') renderHome();
+  if (id === 'funView') { renderMixer(); renderShop(); renderMem(); }
+  if (id === 'statsView') renderStats();
+}
+document.querySelectorAll('.nav-tab').forEach(b => b.onclick = () => switchView(b.dataset.view));
+document.getElementById('openPlayerShortcut').onclick = () => switchView('homeView');
+// ==================== TIMER & AUDIO ====================
+let pomoFocusMin = 25, pomoBreakMin = 5, pomoPhase = 'focus';
+try {
+  const cfg = JSON.parse(localStorage.getItem('study_os_pomo_cfg') || 'null');
+  if (cfg && cfg.focus >= 1 && cfg.break >= 1) {
+    pomoFocusMin = Number(cfg.focus);
+    pomoBreakMin = Number(cfg.break);
+  }
+} catch {}
+let pomoPreset = pomoFocusMin, pomoSec = pomoPreset * 60, pomoInt = null;
+const baseTitle = document.title;
+function savePomoCfg() {
+  try { localStorage.setItem('study_os_pomo_cfg', JSON.stringify({ focus: pomoFocusMin, break: pomoBreakMin })); } catch {}
+}
+function formatPomoClock(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return h > 0 ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function updatePomoUI() {
+  const s = formatPomoClock(pomoSec);
+  const navBtn = document.getElementById('navTimerBtn');
+  if (navBtn) navBtn.textContent = `${pomoInt ? '⏸️' : (pomoPhase === 'break' ? '☕' : '⏱️')} ${s}`;
+  const disp = document.getElementById('pomoDisplay');
+  if (disp) disp.textContent = s;
+  const tog = document.getElementById('pomoToggle');
+  if (tog) tog.textContent = pomoInt ? 'إيقاف' : 'ابدأ';
+  const badge = document.getElementById('pomoPhaseBadge');
+  if (badge) badge.textContent = pomoPhase === 'break' ? `☕ بريك (${pomoBreakMin}د)` : `🎯 تركيز (${pomoFocusMin}د)`;
+  const cf = document.getElementById('customFocusInp');
+  const cb = document.getElementById('customBreakInp');
+  if (cf && document.activeElement !== cf) cf.value = pomoFocusMin;
+  if (cb && document.activeElement !== cb) cb.value = pomoBreakMin;
+  document.title = pomoInt ? `${s} — ${pomoPhase === 'break' ? 'وقت البريك' : 'يلا نكمل'} | Study OS` : baseTitle;
+}
+function setPomoPhase(phase, autoNotify = false) {
+  pomoPhase = phase;
+  pomoPreset = phase === 'break' ? pomoBreakMin : pomoFocusMin;
+  pomoSec = pomoPreset * 60;
+  updatePomoUI();
+  if (autoNotify) showToast(phase === 'break' ? `☕ وقت البريك (${pomoBreakMin} دقيقة)` : `🎯 وقت التركيز (${pomoFocusMin} دقيقة)`);
+}
+function stopPomo() { clearInterval(pomoInt); pomoInt = null; updatePomoUI(); }
+function togglePomo(forceStart = false) {
+  if (pomoInt && !forceStart) { stopPomo(); return; }
+  clearInterval(pomoInt);
+  pomoInt = setInterval(() => {
+    if (pomoSec > 0) { pomoSec--; updatePomoUI(); }
+    else {
+      stopPomo(); playChime();
+      if (pomoPhase === 'focus') {
+        meta.sessions += 1;
+        addReward(30, 25, 'عاش! خلّصت الجلسة');
+        setPomoPhase('break', false);
+        pushChat(`أحسنت يا بطل! خلّصت ${pomoFocusMin} دقيقة — ظبّطتلك البريك على ${pomoBreakMin} دقيقة ☕`);
+        if ('Notification' in window && Notification.permission === 'granted') new Notification(`انتهت جلسة المذاكرة! بريك ${pomoBreakMin} دقيقة`);
+      } else {
+        setPomoPhase('focus', false);
+        pushChat(`خلص البريك! جاهز نبدأ جلسة تركيز جديدة (${pomoFocusMin} دقيقة)؟ 🔥`);
+        if ('Notification' in window && Notification.permission === 'granted') new Notification('انتهى البريك — يلا نرجع للمذاكرة!');
+      }
+    }
+  }, 1000);
+  updatePomoUI();
+}
+document.getElementById('navTimerBtn').onclick = () => togglePomo();
+document.getElementById('pomoToggle').onclick = () => togglePomo();
+document.getElementById('pomoReset').onclick = () => { stopPomo(); pomoSec = pomoPreset * 60; updatePomoUI(); };
+document.querySelectorAll('.p-btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.p-btn').forEach(x => x.classList.remove('active')); b.classList.add('active');
+  stopPomo(); pomoPreset = Number(b.dataset.p); pomoSec = pomoPreset * 60; updatePomoUI();
+});
+document.getElementById('notifBtn').onclick = async () => {
+  if (!('Notification' in window)) return showToast('الإشعارات غير مدعومة');
+  const p = await Notification.requestPermission(); showToast(p === 'granted' ? 'تم تفعيل الإشعارات' : 'تم الرفض');
+};
+let audioCtx = null;
+const audCh = {
+  rain: { label: '🌧️ مطر هادي', vol: 0, gain: null },
+  brown: { label: '☕ ضجيج كافيه', vol: 0, gain: null },
+  ocean: { label: '🌊 موج بحر', vol: 0, gain: null },
+  hum: { label: '🔥 دفاية دافئة', vol: 0, gain: null }
+};
+function ensureAud() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+function playChime() { try { ensureAud(); const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = 587; g.gain.setValueAtTime(0.15, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 1.05); } catch {} }
+function setAud(id, val) {
+  audCh[id].vol = Number(val);
+  if (audCh[id].vol > 0 && !audCh[id].gain) {
+    ensureAud(); const sz = audioCtx.sampleRate * 3, buf = audioCtx.createBuffer(1, sz, audioCtx.sampleRate), d = buf.getChannelData(0); let last = 0;
+    for (let i = 0; i < sz; i++) { const w = Math.random() * 2 - 1; d[i] = id === 'rain' ? w * 0.4 : ((last + 0.02 * w) / 1.02) * 3; if (id !== 'rain') last = d[i] / 3; }
+    const src = audioCtx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const f = audioCtx.createBiquadFilter(); f.type = id === 'rain' ? 'bandpass' : 'lowpass'; f.frequency.value = id === 'rain' ? 1100 : (id === 'ocean' ? 420 : (id === 'brown' ? 300 : 180));
+    const g = audioCtx.createGain(); g.gain.value = 0; src.connect(f); f.connect(g); g.connect(audioCtx.destination); src.start();
+    audCh[id].gain = g;
+  }
+  if (audCh[id].gain && audioCtx) audCh[id].gain.gain.setTargetAtTime((audCh[id].vol / 100) * 0.45, audioCtx.currentTime, 0.1);
+  renderMixer();
+}
+function stopAllAud() { Object.keys(audCh).forEach(k => setAud(k, 0)); }
+function renderMixer() {
+  document.getElementById('mixerList').innerHTML = Object.entries(audCh).map(([k, v]) => `
+    <div class="slider-row">
+      <span style="width:105px;font-size:12px;font-weight:700;">${v.label}</span>
+      <input type="range" min="0" max="100" value="${v.vol}" data-aud="${k}" />
+      <span class="num muted" style="width:36px;font-size:11px;">${v.vol}%</span>
+    </div>
+  `).join('');
+}
+document.addEventListener('input', e => { const a = e.target.dataset?.aud; if (a) setAud(a, e.target.value); });
+document.getElementById('quickRain').onclick = () => setAud('rain', audCh.rain.vol > 0 ? 0 : 45);
+document.getElementById('quickBrown').onclick = () => setAud('brown', audCh.brown.vol > 0 ? 0 : 50);
+document.getElementById('quickMute').onclick = () => { stopAllAud(); showToast('تم كتم الصوت'); };
+document.getElementById('mixCozyBtn').onclick = () => { setAud('rain', 50); setAud('brown', 35); setAud('ocean', 0); setAud('hum', 20); };
+document.getElementById('mixNightBtn').onclick = () => { setAud('rain', 20); setAud('brown', 50); setAud('ocean', 30); setAud('hum', 0); };
+document.getElementById('muteAllBtn').onclick = () => { stopAllAud(); showToast('تم كتم الكل'); };
+// ==================== BUDDY & STUDY WITH ME ====================
+const CHEERS = ['إنت قدها يا بطل، خطوة واحدة دلوقتي كفاية!', 'متبصش على الجبل كله، بص على أول 25 دقيقة بس!', 'خد رشفة مية وافرد ضهرك ثانيتين 💧', 'أنا قاعد جنبك أهو ومش سايبك.', 'لو تعبت، ركّز في الملخصات والحل بس النهارده!'];
+function pushChat(msg) {
+  const sp = document.getElementById('buddySpeech');
+  if (sp) sp.textContent = msg;
+  if (typeof swmShowBuddy === 'function') swmShowBuddy(msg);
+}
+document.getElementById('buddyAvatar').onclick = () => pushChat(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+document.getElementById('swmCheerBtn').onclick = () => pushChat(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+document.querySelectorAll('.energy-btn').forEach(b => b.onclick = () => {
+  const m = b.dataset.energy === 'high' ? 50 : (b.dataset.energy === 'mid' ? 25 : 15);
+  stopPomo(); pomoPreset = m; pomoSec = m * 60; updatePomoUI(); pushChat(`ظبّطت لك جلسة ${m} دقيقة على مقاس طاقتك!`);
+});
+let swmScene = 'rain';
+let swmLocalVidUrl = null;
+let swmBuddyHideTimer = null;
+let swmLastBuddyMark = -1;
+const SWM_SCENE_META = {
+  rain: { label: 'الأمطار', soundKey: 'rain', desc: 'شباك مطر ليلي' },
+  cafe: { label: 'الكافيه', soundKey: 'brown', desc: 'كافيه دافئ' },
+  fire: { label: 'الدفاية', soundKey: 'brown', desc: 'مدفأة شتوية' },
+  dawn: { label: 'الفجر', soundKey: 'ocean', desc: 'شروق الفجر الهادئ' }
+};
+function swmShowBuddy(msg, autoHide = true) {
+  const box = document.getElementById('swmBuddyFloat');
+  const txt = document.getElementById('swmBuddyMsg');
+  if (!box || !txt) return;
+  txt.textContent = msg;
+  box.classList.add('show');
+  if (swmBuddyHideTimer) clearTimeout(swmBuddyHideTimer);
+  if (autoHide) {
+    swmBuddyHideTimer = setTimeout(() => box.classList.remove('show'), 12000);
+  }
+}
+document.getElementById('swmBuddyClose')?.addEventListener('click', () => {
+  document.getElementById('swmBuddyFloat')?.classList.remove('show');
+});
+// Built-in Web Audio Engine directly tied to SWM scene + volume slider
+let swmAudioActive = false;
+let swmSoundCtx = null, swmSoundGain = null, swmSoundSrc = null;
+function stopSwmSceneSound(instant = false) {
+  swmAudioActive = false;
+  const srcToStop = swmSoundSrc;
+  const gainToStop = swmSoundGain;
+  swmSoundSrc = null;
+  swmSoundGain = null;
+  if (gainToStop && swmSoundCtx && !instant) {
+    try {
+      const now = swmSoundCtx.currentTime;
+      gainToStop.gain.cancelScheduledValues(now);
+      gainToStop.gain.setValueAtTime(Math.max(0.0001, gainToStop.gain.value), now);
+      gainToStop.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+      setTimeout(() => {
+        try { srcToStop?.stop(); } catch {}
+        try { gainToStop?.disconnect(); } catch {}
+      }, 360);
+    } catch {
+      try { srcToStop?.stop(); } catch {}
+      try { gainToStop?.disconnect(); } catch {}
+    }
+  } else {
+    try { srcToStop?.stop(); } catch {}
+    try { gainToStop?.disconnect(); } catch {}
+  }
+  updateSwmSoundBtn();
+}
+function startSwmSceneSound() {
+  try {
+    const AudioC = window.AudioContext || window.webkitAudioContext;
+    if (!swmSoundCtx) swmSoundCtx = new AudioC();
+    if (swmSoundCtx.state === 'suspended') swmSoundCtx.resume();
+    if (swmSoundSrc) { try { swmSoundSrc.stop(); } catch {} swmSoundSrc = null; }
+    const sr = swmSoundCtx.sampleRate;
+    const len = sr * 3;
+    const buf = swmSoundCtx.createBuffer(1, len, sr);
+    const data = buf.getChannelData(0);
+    if (swmScene === 'rain') {
+      // Soft rain (filtered pink-ish noise with subtle droplets)
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.99 * b0 + w * 0.05;
+        b1 = 0.96 * b1 + w * 0.08;
+        b2 = 0.85 * b2 + w * 0.14;
+        data[i] = (b0 + b1 + b2) * 0.65;
+      }
+    } else if (swmScene === 'fire') {
+      // Warm fireplace rumble + gentle crackle pops
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        last = (last + 0.025 * w) / 1.025;
+        const pop = Math.random() < 0.00055 ? (Math.random() * 1.4 - 0.7) : 0;
+        data[i] = last * 3.0 + pop;
+      }
+    } else if (swmScene === 'cafe') {
+      // Warm low brown noise hum (cozy cafe ambience)
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        last = (last + 0.03 * w) / 1.03;
+        data[i] = last * 2.8;
+      }
+    } else {
+      // Dawn calm waves/breeze
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        last = (last + 0.015 * w) / 1.015;
+        const swell = 0.55 + 0.45 * Math.sin((i / sr) * Math.PI * 2 / 3);
+        data[i] = last * 2.9 * swell;
+      }
+    }
+    const src = swmSoundCtx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    const filter = swmSoundCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = swmScene === 'rain' ? 1800 : (swmScene === 'fire' ? 950 : (swmScene === 'cafe' ? 680 : 520));
+    const gain = swmSoundCtx.createGain();
+    const vol = Math.max(0.0001, (Number(document.getElementById('swmVolSlider')?.value ?? 45) / 100) * 0.42);
+    gain.gain.setValueAtTime(0.0001, swmSoundCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(vol, swmSoundCtx.currentTime + 0.45);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(swmSoundCtx.destination);
+    src.start();
+    swmSoundSrc = src;
+    swmSoundGain = gain;
+    swmAudioActive = true;
+    updateSwmSoundBtn();
+  } catch (e) {
+    showToast('اضغط مرة كمان لتفعيل الصوت');
+  }
+}
+function updateSwmSoundBtn() {
+  const b = document.getElementById('swmSoundBtn');
+  if (!b) return;
+  const meta = SWM_SCENE_META[swmScene] || SWM_SCENE_META.rain;
+  b.textContent = swmAudioActive ? `🔊 كتم ${meta.label}` : `🔇 صوت ${meta.label}`;
+  b.classList.toggle('primary', swmAudioActive);
+}
+document.getElementById('swmSoundBtn')?.addEventListener('click', () => {
+  if (swmAudioActive) stopSwmSceneSound();
+  else startSwmSceneSound();
+});
+document.getElementById('swmVolSlider')?.addEventListener('input', (e) => {
+  if (swmSoundGain) swmSoundGain.gain.value = (Number(e.target.value) / 100) * 0.42;
+});
+// Scene buttons switch both video & paired sound smoothly
+document.querySelectorAll('[data-swm-scene]').forEach(btn => {
+  btn.onclick = () => {
+    swmScene = btn.dataset.swmScene;
+    document.querySelectorAll('[data-swm-scene]').forEach(x => x.classList.toggle('active', x === btn));
+    const v = document.getElementById('localVideo');
+    const c = document.getElementById('swmCanvas');
+    if (v) { v.style.display = 'none'; try { v.pause(); } catch {} }
+    if (c) c.style.display = 'block';
+    updateSwmSoundBtn();
+    if (swmAudioActive) startSwmSceneSound();
+    const m = SWM_SCENE_META[swmScene] || SWM_SCENE_META.rain;
+    document.getElementById('swmStatusLine').innerHTML = `✨ مشهد <b>${m.desc}</b> شغال أوفلاين وأونلاين — اضغط <b>صوت ${m.label}</b> أو عدّل وقت البومودورو من الشريط اللي تحت.`;
+  };
+});
+// Local MP4 Video inside the exact same display stage
+document.getElementById('localVidInput').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (swmLocalVidUrl) URL.revokeObjectURL(swmLocalVidUrl);
+  swmLocalVidUrl = URL.createObjectURL(f);
+  document.getElementById('swmCanvas').style.display = 'none';
+  const v = document.getElementById('localVideo');
+  v.onerror = () => {
+    document.getElementById('swmStatusLine').innerHTML = '⚠️ تعذر تشغيل صيغة الفيديو ده في المتصفح. جرّب صيغة MP4 (H.264).';
+    showToast('تعذر تشغيل الفيديو — جرّب MP4');
+  };
+  v.src = swmLocalVidUrl; v.style.display = 'block'; v.load(); v.play().catch(() => {});
+  document.getElementById('swmStatusLine').innerHTML = `📂 يتم تشغيل فيديو من جهازك: <b>${esc(f.name)}</b>`;
+  showToast('تم تشغيل الفيديو من جهازك');
+};
+// Integrated Pomodoro controls right ON the video
+function syncSwmPlayBtn() {
+  const b = document.getElementById('swmPlayBtn');
+  if (!b) return;
+  const running = typeof pomoInt !== 'undefined' && !!pomoInt;
+  b.textContent = running ? '⏸️ إيقاف مؤقت' : '▶️ ابدأ';
+}
+document.getElementById('swmPlayBtn')?.addEventListener('click', () => {
+  document.getElementById('navTimerBtn')?.click();
+  setTimeout(syncSwmPlayBtn, 30);
+});
+document.getElementById('swmResetBtn')?.addEventListener('click', () => {
+  if (typeof stopPomo === 'function') stopPomo();
+  pomoSec = pomoPreset * 60;
+  swmLastBuddyMark = -1;
+  if (typeof updatePomoUI === 'function') updatePomoUI();
+  syncSwmPlayBtn();
+  showToast(`↺ رجعنا لـ ${pomoPreset} دقيقة`);
+});
+document.getElementById('swmMinus5Btn')?.addEventListener('click', () => {
+  pomoSec = Math.max(60, pomoSec - 300);
+  pomoPreset = Math.max(1, Math.ceil(pomoSec / 60));
+  if (typeof updatePomoUI === 'function') updatePomoUI();
+  showToast(`−5د → باقي ${Math.ceil(pomoSec / 60)} دقيقة`);
+});
+document.getElementById('swmPlus5Btn')?.addEventListener('click', () => {
+  pomoSec = Math.min(180 * 60, pomoSec + 300);
+  pomoPreset = Math.max(pomoPreset, Math.ceil(pomoSec / 60));
+  if (typeof updatePomoUI === 'function') updatePomoUI();
+  showToast(`+5د → باقي ${Math.ceil(pomoSec / 60)} دقيقة`);
+});
+document.querySelectorAll('.swm-pre').forEach(b => {
+  b.onclick = () => {
+    const m = Number(b.dataset.min) || 25;
+    if (typeof stopPomo === 'function') stopPomo();
+    pomoPreset = m;
+    pomoSec = m * 60;
+    swmLastBuddyMark = -1;
+    if (typeof updatePomoUI === 'function') updatePomoUI();
+    syncSwmPlayBtn();
+    swmShowBuddy(`ظبّطت لك جلسة ${m} دقيقة — اضغط ابدأ وركز معايا 🔥`);
+  };
+});
+// Fullscreen toggle for Study With Me display
+function toggleSwmFull(forceOff = false) {
+  const wrap = document.getElementById('swmStageWrap');
+  const exitBtn = document.getElementById('swmExitFullBtn');
+  if (!wrap) return;
+  const shouldOpen = forceOff ? false : !wrap.classList.contains('swm-fullscreen');
+  wrap.classList.toggle('swm-fullscreen', shouldOpen);
+  if (exitBtn) exitBtn.style.display = shouldOpen ? 'inline-flex' : 'none';
+  if (shouldOpen) {
+    wrap.requestFullscreen?.().catch(() => {});
+  } else if (document.fullscreenElement) {
+    document.exitFullscreen?.().catch(() => {});
+  }
+}
+document.getElementById('swmFullBtn')?.addEventListener('click', () => toggleSwmFull(false));
+document.getElementById('swmExitFullBtn')?.addEventListener('click', () => toggleSwmFull(true));
+document.addEventListener('fullscreenchange', () => {
+  const wrap = document.getElementById('swmStageWrap');
+  if (!document.fullscreenElement && wrap?.classList.contains('swm-fullscreen')) {
+    wrap.classList.remove('swm-fullscreen');
+    const exitBtn = document.getElementById('swmExitFullBtn');
+    if (exitBtn) exitBtn.style.display = 'none';
+  }
+});
+// Auto floating buddy every 5 minutes during an active Pomodoro session
+setInterval(() => {
+  syncSwmPlayBtn();
+  if (typeof pomoInt === 'undefined' || !pomoInt) return;
+  const elapsed = (pomoPreset * 60) - pomoSec;
+  if (elapsed >= 300) {
+    const mark = Math.floor(elapsed / 300);
+    if (mark > swmLastBuddyMark) {
+      swmLastBuddyMark = mark;
+      const lines = [
+        `عدّت ${mark * 5} دقايق تركيز! عاش يا بطل، كمّل 💪`,
+        'فرّق كتير إنك ثابت — رشفة مية وخليك مكمل 💧',
+        'تركيزك عالي دلوقتي، خلّص الجزئية اللي في إيدك ✨',
+        'أنت ماشي ممتاز جداً — خطوة كمان وتفرح بالإنجاز 🔥'
+      ];
+      swmShowBuddy(lines[Math.floor(Math.random() * lines.length)]);
+    }
+  }
+}, 1000);
+// ==================== SMART AUTO-VIBE, AUTO-MUTE ON TAB LEAVE & HiDPI CRISP CANVAS ====================
+function pickSmartSceneForHour(h = new Date().getHours()) {
+  if (h >= 4 && h < 10) return 'dawn';
+  if (h >= 10 && h < 18) return 'cafe';
+  if (h >= 18 && h < 22) return 'fire';
+  return 'rain';
+}
+function applySceneSelection(sc, announce = true) {
+  swmScene = sc;
+  document.querySelectorAll('[data-swm-scene]').forEach(x => x.classList.toggle('active', x.dataset.swmScene === sc));
+  const v = document.getElementById('localVideo');
+  const c = document.getElementById('swmCanvas');
+  if (v) { v.style.display = 'none'; try { v.pause(); } catch {} }
+  if (c) c.style.display = 'block';
+  if (typeof updateSwmSoundBtn === 'function') updateSwmSoundBtn();
+  if (typeof swmAudioActive !== 'undefined' && swmAudioActive && typeof startSwmSceneSound === 'function') startSwmSceneSound();
+  const m = SWM_SCENE_META[sc] || SWM_SCENE_META.rain;
+  if (announce) {
+    const sl = document.getElementById('swmStatusLine');
+    if (sl) sl.innerHTML = `✨ وضع <b>${m.desc}</b> (جودة HD) — الصوت بيتقفل تلقائياً لو خرجت لأي قسم تاني عشان ما يزعجكش.`;
+  }
+}
+document.getElementById('swmAutoBtn')?.addEventListener('click', () => {
+  const best = pickSmartSceneForHour();
+  applySceneSelection(best, true);
+  const label = (SWM_SCENE_META[best] || SWM_SCENE_META.rain).desc;
+  swmShowBuddy(`الوقت دلوقتي مناسب لـ «${label}» — ظبطتلك الجو تلقائيًا ✨`);
+});
+// Pick ideal scene automatically on startup
+applySceneSelection(pickSmartSceneForHour(), false);
+// AUTO-MUTE Study With Me sound & pause video whenever user leaves Study With Me tab!
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    if (tab.dataset.view !== 'swmView') {
+      if (typeof swmAudioActive !== 'undefined' && swmAudioActive) {
+        stopSwmSceneSound(false);
+        showToast('🔇 تم قفل صوت Study With Me تلقائيًا');
+      }
+      const lv = document.getElementById('localVideo');
+      if (lv && !lv.paused) { try { lv.pause(); } catch {} }
+    }
+  });
+});
+// Crisp HiDPI (Retina) Animated Study With Me Studio Canvas (4 Sculpted Scenes)
+(function initSwmStudio() {
+  const canvas = document.getElementById('swmCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  // Dynamic HiDPI sizing for razor-sharp rendering on tablets & laptops
+  let W = 1280, H = 720;
+  function resizeHiDpi() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 100 || rect.height < 60) return;
+    W = Math.round(rect.width);
+    H = Math.round(rect.height);
+    const tw = Math.round(W * dpr), th = Math.round(H * dpr);
+    if (canvas.width !== tw || canvas.height !== th) {
+      canvas.width = tw;
+      canvas.height = th;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+  window.addEventListener('resize', resizeHiDpi);
+  setTimeout(resizeHiDpi, 80);
+  const drops = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), s: 0.009 + Math.random() * 0.012, l: 0.025 + Math.random() * 0.04, a: 0.14 + Math.random() * 0.24 }));
+  const bokeh = Array.from({ length: 30 }, () => ({ x: Math.random(), y: 0.08 + Math.random() * 0.58, r: 16 + Math.random() * 44, v: 0.22 + Math.random() * 0.4, a: 0.08 + Math.random() * 0.14 }));
+  const embers = Array.from({ length: 58 }, () => ({ x: 0.36 + Math.random() * 0.28, y: 0.85 + Math.random() * 0.12, v: 0.002 + Math.random() * 0.0038, r: 1.4 + Math.random() * 2.8 }));
+  const stars = Array.from({ length: 85 }, () => ({ x: Math.random(), y: Math.random() * 0.52, r: 0.8 + Math.random() * 1.9, p: Math.random() * Math.PI * 2 }));
+  let t = 0;
+  function draw() {
+    requestAnimationFrame(draw);
+    if (canvas.style.display === 'none') return;
+    const swmEl = document.getElementById('swmView');
+    if (swmEl && !swmEl.classList.contains('active')) return;
+    resizeHiDpi();
+    t += 0.016;
+    // 1. Sculpted Rich Background
+    if (swmScene === 'rain') {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#050b18'); g.addColorStop(0.55, '#0f1f3d'); g.addColorStop(1, '#161426');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // Soft moonlight halo
+      const mg = ctx.createRadialGradient(W * 0.78, H * 0.22, 12, W * 0.78, H * 0.22, Math.min(W, H) * 0.42);
+      mg.addColorStop(0, 'rgba(186,230,253,0.32)'); mg.addColorStop(0.4, 'rgba(96,165,250,0.12)'); mg.addColorStop(1, 'rgba(96,165,250,0)');
+      ctx.fillStyle = mg; ctx.fillRect(0, 0, W, H);
+      // Subtle crisp window frame mullions
+      ctx.fillStyle = 'rgba(7,10,19,0.52)';
+      ctx.fillRect(W * 0.5 - 4, 0, 8, H * 0.78);
+      ctx.fillRect(0, H * 0.42 - 3, W, 6);
+      // Crisp rain streaks
+      ctx.lineCap = 'round';
+      for (const d of drops) {
+        ctx.strokeStyle = `rgba(186,230,253,${d.a})`;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(d.x * W, d.y * H);
+        ctx.lineTo(d.x * W - 5, (d.y + d.l) * H);
+        ctx.stroke();
+        d.y += d.s; d.x -= 0.0012;
+        if (d.y > 0.85) { d.y = -0.05; d.x = Math.random() * 1.15; }
+      }
+    } else if (swmScene === 'cafe') {
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#1e110b'); g.addColorStop(0.5, '#361d12'); g.addColorStop(1, '#180d08');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // Warm hanging string lights arc
+      ctx.strokeStyle = 'rgba(255,220,170,0.18)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, H * 0.14); ctx.quadraticCurveTo(W * 0.5, H * 0.28, W, H * 0.12); ctx.stroke();
+      for (let i = 1; i < 11; i++) {
+        const u = i / 11;
+        const lx = u * W;
+        const ly = (1 - u) * (1 - u) * (H * 0.14) + 2 * (1 - u) * u * (H * 0.28) + u * u * (H * 0.12);
+        const pulse = 0.88 + 0.12 * Math.sin(t * 1.7 + i);
+        const bg = ctx.createRadialGradient(lx, ly, 1, lx, ly, 26 * pulse);
+        bg.addColorStop(0, 'rgba(254,240,138,0.85)'); bg.addColorStop(0.35, 'rgba(245,158,11,0.28)'); bg.addColorStop(1, 'rgba(245,158,11,0)');
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(lx, ly, 26 * pulse, 0, Math.PI * 2); ctx.fill();
+      }
+      // Floating warm bokeh
+      for (const b of bokeh) {
+        const by = b.y * H + Math.sin(t * b.v + b.x * 10) * 8;
+        const rg = ctx.createRadialGradient(b.x * W, by, 2, b.x * W, by, b.r);
+        rg.addColorStop(0, `rgba(251,191,36,${b.a})`); rg.addColorStop(1, 'rgba(251,191,36,0)');
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(b.x * W, by, b.r, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (swmScene === 'fire') {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#140908'); g.addColorStop(0.58, '#2d110b'); g.addColorStop(1, '#120706');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const flick = Math.sin(t * 6.2) * 12 + Math.cos(t * 9.5) * 6;
+      const fg = ctx.createRadialGradient(W * 0.5, H * 0.82, 10, W * 0.5, H * 0.82, Math.min(W, H) * 0.55 + flick);
+      fg.addColorStop(0, 'rgba(254,240,138,0.52)'); fg.addColorStop(0.32, 'rgba(249,115,22,0.34)'); fg.addColorStop(0.7, 'rgba(185,28,28,0.12)'); fg.addColorStop(1, 'rgba(185,28,28,0)');
+      ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H);
+      for (const e of embers) {
+        e.y -= e.v; e.x += Math.sin(t * 3 + e.y * 12) * 0.0008;
+        if (e.y < 0.1) { e.y = 0.88; e.x = 0.34 + Math.random() * 0.32; }
+        ctx.fillStyle = 'rgba(253,224,71,0.78)';
+        ctx.beginPath(); ctx.arc(e.x * W, e.y * H, e.r, 0, Math.PI * 2); ctx.fill();
+      }
+    } else {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#141338'); g.addColorStop(0.45, '#5b21b6'); g.addColorStop(0.74, '#ea580c'); g.addColorStop(1, '#fde047');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      for (const s of stars) {
+        const a = 0.25 + 0.55 * Math.abs(Math.sin(t * 1.1 + s.p));
+        ctx.fillStyle = `rgba(255,255,255,${a})`;
+        ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+      // Serene mountain ridge silhouette
+      ctx.fillStyle = 'rgba(20,16,44,0.62)';
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.78);
+      ctx.lineTo(W * 0.18, H * 0.62);
+      ctx.lineTo(W * 0.36, H * 0.72);
+      ctx.lineTo(W * 0.58, H * 0.58);
+      ctx.lineTo(W * 0.8, H * 0.7);
+      ctx.lineTo(W, H * 0.6);
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // 2. Clean minimalist desk surface + warm lamp pool
+    ctx.fillStyle = 'rgba(6,8,14,0.62)';
+    ctx.fillRect(0, H * 0.78, W, H * 0.22);
+    const lg = ctx.createRadialGradient(W * 0.15, H * 0.77, 8, W * 0.15, H * 0.77, Math.min(W, H) * 0.3);
+    lg.addColorStop(0, 'rgba(253,224,71,0.28)'); lg.addColorStop(1, 'rgba(253,224,71,0)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(W * 0.15, H * 0.77, Math.min(W, H) * 0.3, 0, Math.PI * 2); ctx.fill();
+    // 3. Steaming cup on right side
+    const cupX = W * 0.84, cupY = H * 0.735;
+    ctx.fillStyle = 'rgba(241,245,249,0.92)';
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cupX, cupY, 32, 26, 6) : ctx.rect(cupX, cupY, 32, 26); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.42)'; ctx.lineWidth = 2;
+    for (let i = 0; i < 3; i++) {
+      const sx = cupX + 8 + i * 8, off = (t * 22 + i * 16) % 36;
+      ctx.globalAlpha = 1 - off / 36;
+      ctx.beginPath(); ctx.moveTo(sx, cupY - 4 - off); ctx.quadraticCurveTo(sx + Math.sin(t * 2.8 + i) * 5, cupY - 14 - off, sx, cupY - 24 - off); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // 4. Crisp Glass Focus Ring + Smart Task Context + Synced Pomodoro
+    const cx = W / 2, cy = H * 0.4;
+    const rad = Math.max(70, Math.min(W, H) * 0.21);
+    const total = Math.max(1, (typeof pomoPreset !== 'undefined' ? pomoPreset : 25) * 60);
+    const cur = typeof pomoSec !== 'undefined' ? pomoSec : total;
+    const prog = Math.max(0, Math.min(1, cur / total));
+    const accent = swmScene === 'fire' ? '#fb923c' : (swmScene === 'cafe' ? '#fbbf24' : (swmScene === 'dawn' ? '#fde047' : '#38bdf8'));
+    // Frosted disc backdrop for razor readability
+    ctx.fillStyle = 'rgba(9,13,22,0.34)';
+    ctx.beginPath(); ctx.arc(cx, cy, rad + 12, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = accent; ctx.lineWidth = 9; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * prog); ctx.stroke();
+    const pulse = 5 + Math.sin(t * 1.4) * 3.5;
+    ctx.strokeStyle = 'rgba(255,255,255,0.11)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(cx, cy, rad + 18 + pulse, 0, Math.PI * 2); ctx.stroke();
+    const clockStr = typeof formatPomoClock === 'function' ? formatPomoClock(cur) : `${String(Math.floor(cur/60)).padStart(2,'0')}:${String(cur%60).padStart(2,'0')}`;
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+    ctx.font = `800 ${Math.round(rad * (clockStr.length > 5 ? 0.39 : 0.52))}px system-ui, -apple-system, sans-serif`;
+    ctx.fillText(clockStr, cx, cy + Math.round(rad * 0.15));
+    const running = typeof pomoInt !== 'undefined' && !!pomoInt;
+    ctx.font = `600 ${Math.max(12, Math.round(rad * 0.135))}px system-ui, -apple-system, sans-serif`;
+    ctx.fillStyle = 'rgba(241,245,249,0.92)';
+    ctx.fillText(running ? 'تركيز شغال الآن 🔥' : 'اضغط ابدأ من الشريط اللي تحت', cx, cy + Math.round(rad * 0.42));
+    // Smart top-left clock + current active task hint
+    const now = new Date();
+    const clk = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    const meta = SWM_SCENE_META[swmScene] || SWM_SCENE_META.rain;
+    ctx.font = '700 14px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.fillText(`${meta.desc}  •  ${clk}`, cx, H * 0.72);
+  }
+  draw();
+})();
+const sp = document.getElementById('scratchpad');
+try { sp.value = localStorage.getItem(STORE_SCRATCH_NOTES) || ''; } catch {}
+sp.oninput = () => { try { localStorage.setItem(STORE_SCRATCH_NOTES, sp.value); } catch {} };
+document.getElementById('addNoteTaskBtn').onclick = () => {
+  const line = sp.value.split('\n').map(x => x.trim()).filter(Boolean).pop();
+  if (!line) return showToast('اكتب سطر الأول');
+  tasks.push({ id: 'u_' + Date.now(), subject: 'Math', title: line, duration: 30, date: '2026-12-23', day: 'الأربعاء', source: 'ملاحظات', done: false, sharhDone: false, halDone: false });
+  saveJ(STORE_TASKS, tasks); showToast('تمت الإضافة للجدول');
+};
+// ==================== SCHEDULE BOARD ====================
+function pillCls(s) { return s === 'Math' ? 'math' : (s === 'Chemistry' ? 'chem' : (s === 'Physics' ? 'phys' : (s === 'Arabic' ? 'arab' : (s === 'English' ? 'eng' : '')))); }
+function renderSchedule() {
+  const actTasks = tasks.filter(t => !t.archived); const tot = actTasks.length, dn = actTasks.filter(t => t.done).length, pct = tot ? Math.round(dn / tot * 100) : 0;
+  document.getElementById('kpiPct').textContent = `الإنجاز: ${pct}% (${dn}/${tot})`;
+  document.getElementById('kpiBar').style.width = pct + '%';
+  const remMC = actTasks.filter(t => (t.subject === 'Math' || t.subject === 'Chemistry') && !t.done).reduce((a, b) => a + b.duration, 0);
+  document.getElementById('kpiRem').textContent = `متبقي ماث+كيمستري: ${fmtMin(remMC / speed)}`;
+  const q = document.getElementById('taskSearch').value.trim().toLowerCase();
+  const sf = document.getElementById('subjFilter').value, st = document.getElementById('statFilter').value;
+  const filt = tasks.filter(t => {
+    if (sf !== 'all' && t.subject !== sf) return false;
+    if (st === 'todo' && t.done) return false;
+    if (st === 'done' && !t.done) return false;
+    if (rescueOnly && (t.done || !/summary|ملخص|مراجعة|حصة 7/i.test(t.title))) return false;
+    if (q && !`${t.title} ${t.source} ${t.subject}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const todayKey = '2026-12-23';
+  const overdueTasks = actTasks.filter(t => !t.done && t.date && t.date < todayKey);
+  const odBanner = document.getElementById('overdueBanner');
+  if (odBanner) {
+    if (overdueTasks.length) {
+      const odMin = overdueTasks.reduce((a, b) => a + (b.duration || 0), 0);
+      document.getElementById('overdueText').innerHTML = `⚠️ عندك <b>${overdueTasks.length} مهمة</b> (${fmtMin(odMin / speed)}) لسه متبقية على أيام عدّت — خلينا نرتبها صح من النهارده.`;
+      odBanner.classList.add('show');
+    } else {
+      odBanner.classList.remove('show');
+    }
+  }
+  const cols = [
+    { k: '2026-12-23', t: 'الأربعاء 23 (اليوم)' },
+    { k: '2026-12-24', t: 'الخميس 24' },
+    { k: '2026-12-25', t: 'الجمعة 25' },
+    { k: '2026-12-26', t: 'السبت 26' },
+    { k: '2026-12-27', t: 'الأحد 27' },
+    { k: '2026-12-28', t: 'الاثنين 28' },
+    { k: '2026-12-29', t: 'الثلاثاء 29' },
+    { k: '2026-12-30', t: 'الأربعاء 30' },
+    { k: '2026-12-31', t: 'الخميس 31 (الختام)' }
+  ];
+  document.getElementById('scheduleCols').innerHTML = cols.map(c => {
+    const items = filt.filter(t => !t.archived && t.date === c.k);
+    const rem = items.filter(t => !t.done).reduce((a, b) => a + b.duration, 0);
+    return `<div class="day-col" data-col="${c.k}">
+      <div class="day-head"><strong style="font-size:13px;">${c.t}</strong><span class="muted num" style="font-size:11px;">${fmtMin(rem / speed)} • ${items.length}</span></div>
+      ${items.length ? items.map(t => `
+        <div class="task-card ${t.done ? 'done' : ''}" draggable="true" data-drag="${esc(t.id)}">
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <input type="checkbox" data-tog="${esc(t.id)}" ${t.done ? 'checked' : ''} style="margin-top:4px;accent-color:var(--accent);" />
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:3px;">
+                <span class="pill ${pillCls(t.subject)}">${esc(t.subject)}</span>
+                <span class="muted num" style="font-size:10.5px;">${t.duration}د → ${Math.round(t.duration/speed)}د</span>
+              </div>
+              <div class="task-title" style="font-size:12px;font-weight:700;">${esc(t.title)}</div>
+            </div>
+          </div>
+          <div class="task-foot">
+            <div style="display:flex;gap:4px;">
+              <button data-sh="${esc(t.id)}" class="${t.sharhDone ? 'on-sky' : ''}">${t.sharhDone ? '✓ شرح' : '○ شرح'}</button>
+              <button data-ha="${esc(t.id)}" class="${t.halDone ? 'on-em' : ''}">${t.halDone ? '✓ حل' : '○ حل'}</button>
+            </div>
+            <div style="display:flex;gap:3px;">
+              <button data-mv="${esc(t.id)}" data-dir="-1" title="انقل يوم قبل">◀</button>
+              <button data-mv="${esc(t.id)}" data-dir="1" title="انقل يوم بعد">▶</button>
+              <button data-arc="${esc(t.id)}" title="نقل للأرشيف">📦</button>
+              <button data-foc="${esc(t.id)}" title="بدء المؤقت">⏱️</button>
+              <button data-ed="${esc(t.id)}" title="تعديل">✏️</button>
+              <button data-dl="${esc(t.id)}" title="حذف">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `).join('') : '<div class="muted" style="font-size:11.5px;text-align:center;padding:20px;">اسحب مهمة هنا</div>'}
+    </div>`;
+  }).join('');
+}
+const sc = document.getElementById('scheduleCols');
+sc.addEventListener('dragstart', e => { const c = e.target.closest('[data-drag]'); if (c) dragTaskId = c.dataset.drag; });
+sc.addEventListener('dragover', e => { const col = e.target.closest('[data-col]'); if (col) { e.preventDefault(); col.classList.add('drop-over'); } });
+sc.addEventListener('dragleave', e => { const col = e.target.closest('[data-col]'); if (col) col.classList.remove('drop-over'); });
+sc.addEventListener('drop', e => {
+  const col = e.target.closest('[data-col]'); if (!col || !dragTaskId) return;
+  e.preventDefault(); col.classList.remove('drop-over');
+  const t = tasks.find(x => String(x.id) === dragTaskId);
+  if (t) { const k = col.dataset.col; t.date = k === 'other' ? '2026-12-25' : k; t.day = dayFromDate(t.date); saveJ(STORE_TASKS, tasks); renderSchedule(); showToast('تم نقل المهمة إلى ' + t.day); }
+  dragTaskId = null;
+});
+sc.addEventListener('change', e => {
+  const id = e.target.dataset.tog; if (!id) return;
+  const t = tasks.find(x => String(x.id) === id);
+  if (t) { const was = t.done; t.done = e.target.checked; if (t.done) t.sharhDone = t.halDone = true; saveJ(STORE_TASKS, tasks); if (!was && t.done) addReward(20, 15, 'مهمة خلصت!'); renderSchedule(); }
+});
+sc.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.sh) { const t = tasks.find(x => String(x.id) === b.dataset.sh); if (t) { t.sharhDone = !t.sharhDone; t.done = t.sharhDone && t.halDone; saveJ(STORE_TASKS, tasks); renderSchedule(); } }
+  else if (b.dataset.ha) { const t = tasks.find(x => String(x.id) === b.dataset.ha); if (t) { t.halDone = !t.halDone; t.done = t.sharhDone && t.halDone; saveJ(STORE_TASKS, tasks); renderSchedule(); } }
+  else if (b.dataset.foc) { const t = tasks.find(x => String(x.id) === b.dataset.foc); if (t) { document.getElementById('timerLabel').textContent = t.title; togglePomo(true); pushChat(`يلا على "${t.title}"!`); } }
+  else if (b.dataset.ed) { const t = tasks.find(x => String(x.id) === b.dataset.ed); if (t) openTaskModal(t); }
+  else if (b.dataset.dl) { const t = tasks.find(x => String(x.id) === b.dataset.dl); if (t) openDialog({ title: 'حذف مهمة', msg: `حذف "${t.title}"؟`, onOk: () => { tasks = tasks.filter(x => String(x.id) !== b.dataset.dl); saveJ(STORE_TASKS, tasks); renderSchedule(); } }); }
+});
+function openTaskModal(t = null) {
+  document.getElementById('taskModalTitle').textContent = t ? 'تعديل مهمة' : 'مهمة جديدة';
+  document.getElementById('tId').value = t ? t.id : '';
+  document.getElementById('tTitle').value = t ? t.title : '';
+  document.getElementById('tSubj').value = t ? t.subject : 'Math';
+  document.getElementById('tDur').value = t ? t.duration : 60;
+  document.getElementById('tDate').value = t ? (t.date || '') : '2026-12-23';
+  document.getElementById('tSource').value = t ? (t.source || '') : '';
+  document.getElementById('taskModal').classList.add('open');
+}
+document.getElementById('addTaskBtn').onclick = () => openTaskModal();
+document.getElementById('cancelTaskBtn').onclick = () => document.getElementById('taskModal').classList.remove('open');
+document.getElementById('saveTaskBtn').onclick = () => {
+  const id = document.getElementById('tId').value.trim(), d = document.getElementById('tDate').value;
+  const obj = { id: id || 'u_' + Date.now(), title: document.getElementById('tTitle').value.trim() || 'مهمة', subject: document.getElementById('tSubj').value, duration: Math.max(1, Number(document.getElementById('tDur').value) || 30), date: d, day: dayFromDate(d), source: document.getElementById('tSource').value.trim(), done: false, sharhDone: false, halDone: false };
+  if (id) { const i = tasks.findIndex(x => String(x.id) === id); if (i >= 0) tasks[i] = { ...tasks[i], ...obj, done: tasks[i].done, sharhDone: tasks[i].sharhDone, halDone: tasks[i].halDone }; }
+  else tasks.push(obj);
+  saveJ(STORE_TASKS, tasks); document.getElementById('taskModal').classList.remove('open'); renderSchedule();
+};
+document.getElementById('taskSearch').oninput = renderSchedule;
+document.getElementById('subjFilter').onchange = renderSchedule;
+document.getElementById('statFilter').onchange = renderSchedule;
+document.getElementById('speedSelect').onchange = e => { speed = Number(e.target.value); renderSchedule(); };
+document.getElementById('rescueBtn').onclick = e => { rescueOnly = !rescueOnly; e.currentTarget.classList.toggle('active', rescueOnly); renderSchedule(); };
+document.getElementById('resetTasksBtn').onclick = () => openDialog({ title: 'إعادة ضبط الجدول', msg: 'إرجاع الـ 49 مهمة للأصل؟', onOk: () => { tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS)); saveJ(STORE_TASKS, tasks); renderSchedule(); } });
+document.getElementById('exportJsonBtn').onclick = () => { const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: 'application/json' }); const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'study_backlog_updated.json'; a.click(); URL.revokeObjectURL(u); };
+document.getElementById('importJsonInput').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (!Array.isArray(p)) throw 0; tasks = p; saveJ(STORE_TASKS, tasks); renderSchedule(); showToast('تم استيراد ' + p.length + ' مهمة'); } catch { showToast('ملف غير صالح'); } }; r.readAsText(f); e.target.value = ''; };
+// ==================== FUN: MEMORY GAME, SHOP & BREATHING ====================
+const EMOJIS = ['📐', '🧪', '⚡', '📚', '☕', '🚀'];
+let memCards = [], memFlip = [], memMatch = 0, memMoves = 0, memLock = false;
+function initMem() { memCards = [...EMOJIS, ...EMOJIS].sort(() => Math.random() - 0.5).map(e => ({ e, m: false })); memFlip = []; memMatch = 0; memMoves = 0; memLock = false; renderMem(); }
+function renderMem() {
+  document.getElementById('memMoves').textContent = `الحركات: ${memMoves}`;
+  document.getElementById('memPairs').textContent = `التطابق: ${memMatch}/6`;
+  document.getElementById('memGrid').innerHTML = memCards.map((c, i) => {
+    const o = c.m || memFlip.includes(i);
+    return `<button class="mem-btn ${o ? 'open' : ''}" data-mi="${i}">${o ? c.e : '❓'}</button>`;
+  }).join('');
+}
+document.getElementById('newGameBtn').onclick = initMem;
+document.getElementById('memGrid').onclick = e => {
+  const b = e.target.closest('[data-mi]'); if (!b || memLock) return;
+  const i = Number(b.dataset.mi); if (memCards[i].m || memFlip.includes(i)) return;
+  memFlip.push(i); renderMem();
+  if (memFlip.length === 2) {
+    memMoves++; memLock = true; const [a, c] = memFlip;
+    if (memCards[a].e === memCards[c].e) { memCards[a].m = memCards[c].m = true; memMatch++; memFlip = []; memLock = false; renderMem(); if (memMatch === 6) addReward(20, 30, 'كسبت اللعبة!'); }
+    else setTimeout(() => { memFlip = []; memLock = false; renderMem(); }, 600);
+  }
+};
+const SHOP = [
+  { id: 'coffee', ico: '☕', n: 'قهوة لصاحبك', c: 20, msg: 'صاحبك شرب القهوة وطاقته فل!' },
+  { id: 'cat', ico: '🐱', n: 'أفاتار قطة', c: 50, av: '🐱', msg: 'تم تفعيل القطة!' },
+  { id: 'owl', ico: '🦉', n: 'بومة الليل', c: 80, av: '🦉', msg: 'تم تفعيل البومة!' },
+  { id: 'party', ico: '🎉', n: 'احتفال كونفيتي', c: 15, party: true, msg: 'عاش يا بطل!' }
+];
+function renderShop() {
+  document.getElementById('shopList').innerHTML = SHOP.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface-2);padding:7px 10px;border-radius:10px;font-size:12px;font-weight:700;"><span>${x.ico} ${x.n}</span><button data-buy="${x.id}" style="padding:4px 8px;font-size:11px;">🪙 ${x.c}</button></div>`).join('');
+}
+document.getElementById('shopList').onclick = e => {
+  const b = e.target.closest('[data-buy]'); if (!b) return;
+  const x = SHOP.find(i => i.id === b.dataset.buy); if (!x) return;
+  if (meta.coins < x.c) return showToast('محتاج كوينز أكتر');
+  meta.coins -= x.c; if (x.av) meta.avatar = x.av; saveJ(STORE_META, meta); updateMetaUI();
+  if (x.party) try { confetti({ particleCount: 95, spread: 80, origin: { y: 0.6 } }); } catch {}
+  pushChat(x.msg); showToast(x.msg);
+};
+document.getElementById('breatheBtn').onclick = () => { const o = document.getElementById('breatheOrb'); o.textContent = o.classList.toggle('run') ? 'تنفس…' : 'ابدأ'; };
+// ==================== STATS ====================
+let cSub = null, cGoal = null;
+function renderStats() {
+  const subs = ['Math', 'Chemistry', 'Physics', 'Arabic', 'غير مصنّف'];
+  const dn = subs.map(s => tasks.filter(t => t.subject === s && t.done).reduce((a, b) => a + b.duration, 0));
+  const td = subs.map(s => tasks.filter(t => t.subject === s && !t.done).reduce((a, b) => a + b.duration, 0));
+  const tc = meta.theme === 'day' ? '#475569' : '#94a3b8';
+  if (cSub) cSub.destroy();
+  cSub = new Chart(document.getElementById('chartSubjects'), {
+    type: 'bar', data: { labels: subs, datasets: [{ label: 'منجز', data: dn, backgroundColor: '#10b981', borderRadius: 6 }, { label: 'متبقي', data: td, backgroundColor: '#6366f1', borderRadius: 6 }] },
+    options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, ticks: { color: tc } }, y: { stacked: true, ticks: { color: tc } } }, plugins: { legend: { labels: { color: tc } } } }
+  });
+  const mc = tasks.filter(t => t.subject === 'Math' || t.subject === 'Chemistry');
+  if (cGoal) cGoal.destroy();
+  cGoal = new Chart(document.getElementById('chartGoal'), {
+    type: 'doughnut', data: { labels: ['منجز', 'متبقي'], datasets: [{ data: [mc.filter(t => t.done).reduce((a,b)=>a+b.duration,0), mc.filter(t => !t.done).reduce((a,b)=>a+b.duration,0)], backgroundColor: ['#10b981', '#6366f1'], borderWidth: 0 }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { color: tc } } } }
+  });
+  const badges = [
+    ['🚀', 'أول خطوة', tasks.filter(t => t.done).length >= 1],
+    ['⏱️', 'أول جلسة', meta.sessions >= 1],
+    ['📐', 'وحش الماث', tasks.filter(t => t.subject === 'Math' && t.done).length >= 5],
+    ['🧪', 'دكتور كيمستري', tasks.filter(t => t.subject === 'Chemistry' && t.done).length >= 5]
+  ];
+  document.getElementById('badgesGrid').innerHTML = badges.map(([i, n, ok]) => `<div class="card" style="margin:0;text-align:center;opacity:${ok ? 1 : 0.45};border-color:${ok ? 'var(--accent)' : 'var(--border)'};"><div style="font-size:26px;">${i}</div><div style="font-size:12px;font-weight:800;margin-top:4px;">${n}</div></div>`).join('');
+}
+// ==================== NATIVE COLLANOTE ENGINE ====================
+const DB_NAME = 'CollaNoteWebDB', STORE_NOTES = 'notes', STORE_BLOBS = 'pdfBlobs';
+let db = null, notes = [], currentNote = null, currentCategory = 'all', loadedPdfDoc = null;
+const editorStage = document.getElementById('editorStage'), pagesContainer = document.getElementById('pagesContainer');
+const pdfLoading = document.getElementById('pdfLoading'), pdfLoadingText = document.getElementById('pdfLoadingText');
+const pdfLoadingClose = document.getElementById('pdfLoadingClose');
+if (pdfLoadingClose) pdfLoadingClose.onclick = () => { pdfLoading.classList.remove('show'); pdfLoadingClose.style.display = 'none'; };
+function showPdfLoading(msg, showClose = false) {
+  pdfLoadingText.textContent = msg;
+  if (pdfLoadingClose) pdfLoadingClose.style.display = showClose ? 'inline-flex' : 'none';
+  pdfLoading.classList.add('show');
+}
+function hidePdfLoading() {
+  pdfLoading.classList.remove('show');
+  if (pdfLoadingClose) pdfLoadingClose.style.display = 'none';
+}
+const toolFabBtn = document.getElementById('toolFabBtn'), toolDrawer = document.getElementById('toolDrawer');
+let pageObjects = [], activePageIdx = 0, zoom = 1.0, tool = 'pen', color = '#0f172a', size = 3, penOnlyMode = false, saveTimer = null, zoomRenderTimer = null;
+const MAX_CANVAS_DIM = 3072;
+let activePdfNoteId = null;
+
+toolFabBtn.onclick = e => { e.stopPropagation(); toolFabBtn.textContent = toolDrawer.classList.toggle('collapsed') ? '🧰' : '✕'; };
+document.addEventListener('click', e => { if (!toolDrawer.classList.contains('collapsed') && !e.target.closest('#toolFabWrapper')) { toolDrawer.classList.add('collapsed'); toolFabBtn.textContent = '🧰'; } });
+(function () {
+  const wrap = document.getElementById('toolFabWrapper'), KEY = 'cn_bar_pos';
+  let d = null, moved = false;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, Math.max(lo, hi)));
+  function down(e) { const r = wrap.getBoundingClientRect(); d = { ox: e.clientX - r.left, oy: e.clientY - r.top, sx: e.clientX, sy: e.clientY }; moved = false; try { e.currentTarget.setPointerCapture(e.pointerId); } catch {} }
+  function move(e) { if (!d) return; if (!moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 6) return; moved = true; const r = wrap.getBoundingClientRect(); wrap.style.left = clamp(e.clientX - d.ox, 4, window.innerWidth - r.width - 4) + 'px'; wrap.style.top = clamp(e.clientY - d.oy, 4, window.innerHeight - r.height - 4) + 'px'; }
+  function up() { d = null; if (moved) { try { localStorage.setItem(KEY, JSON.stringify({ l: wrap.style.left, t: wrap.style.top })); } catch {} setTimeout(() => moved = false, 80); } }
+  ['toolFabBtn', 'dragGrip'].forEach(id => { const el = document.getElementById(id); el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); });
+  wrap.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+
+function openDB() {
+  return new Promise((res, rej) => {
+    const q = indexedDB.open(DB_NAME, 2);
+    q.onupgradeneeded = e => {
+      const idb = e.target.result;
+      if (!idb.objectStoreNames.contains(STORE_NOTES)) idb.createObjectStore(STORE_NOTES, { keyPath: 'id' });
+      if (!idb.objectStoreNames.contains(STORE_BLOBS)) idb.createObjectStore(STORE_BLOBS, { keyPath: 'id' });
+    };
+    q.onsuccess = e => { db = e.target.result; res(db); };
+    q.onerror = rej;
+  });
+}
+function getAllNotes() { return new Promise(res => { if (!db) return res([]); const q = db.transaction(STORE_NOTES, 'readonly').objectStore(STORE_NOTES).getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); }); }
+function putNote(n) {
+  return new Promise(res => {
+    if (!db) return res(false);
+    // Store metadata & annotations without duplicating giant pdfBuffer on every save
+    const copy = { ...n };
+    delete copy.pdfBuffer;
+    const tx = db.transaction(STORE_NOTES, 'readwrite');
+    tx.objectStore(STORE_NOTES).put(copy);
+    tx.oncomplete = () => res(true);
+    tx.onerror = () => res(false);
+  });
+}
+function putPdfBlob(id, buf) {
+  return new Promise(res => {
+    if (!db) return res(false);
+    const tx = db.transaction(STORE_BLOBS, 'readwrite');
+    tx.objectStore(STORE_BLOBS).put({ id, buffer: buf });
+    tx.oncomplete = () => res(true);
+    tx.onerror = () => res(false);
+  });
+}
+function getPdfBlob(id) {
+  return new Promise(res => {
+    if (!db) return res(null);
+    const q = db.transaction(STORE_BLOBS, 'readonly').objectStore(STORE_BLOBS).get(id);
+    q.onsuccess = () => res(q.result ? q.result.buffer : null);
+    q.onerror = () => res(null);
+  });
+}
+function delNote(id) {
+  return new Promise(res => {
+    if (!db) return res(false);
+    const stores = db.objectStoreNames.contains(STORE_BLOBS) ? [STORE_NOTES, STORE_BLOBS] : [STORE_NOTES];
+    const tx = db.transaction(stores, 'readwrite');
+    tx.objectStore(STORE_NOTES).delete(id);
+    if (stores.includes(STORE_BLOBS)) tx.objectStore(STORE_BLOBS).delete(id);
+    tx.oncomplete = () => res(true);
+    tx.onerror = () => res(false);
+  });
+}
+
+async function initCN() {
+  try { await openDB(); notes = await getAllNotes(); } catch { notes = []; }
+  if (!notes.length) {
+    const w = { id: 'welcome-' + Date.now(), title: 'دفتر تجريبي', category: 'note', paper: 'lined', updatedAt: Date.now(), pages: [null] };
+    notes = [w];
+    if (db) await putNote(w);
+  }
+  renderHome();
+}
+function renderHome() {
+  const g = document.getElementById('notesGrid'), em = document.getElementById('emptyState'), q = document.getElementById('cnSearch').value.trim().toLowerCase();
+  const list = notes.filter(n => currentCategory === 'all' || n.category === currentCategory).filter(n => (n.title || '').toLowerCase().includes(q)).sort((a,b) => (b.updatedAt||0) - (a.updatedAt||0));
+  g.innerHTML = ''; em.style.display = list.length ? 'none' : 'block';
+  list.forEach(n => {
+    const card = document.createElement('div'); card.className = 'cn-card';
+    const ico = n.category === 'pdf' ? '📄' : (n.category === 'planner' ? '📅' : (n.category === 'image' ? '🖼️' : '📝'));
+    const bg = (n.pages && n.pages[0] && n.category !== 'pdf') ? `background-image:url(${n.pages[0]});background-color:#fff;` : '';
+    const metaLabel = n.category === 'pdf' ? (n.pageCount ? `PDF · ${n.pageCount} ص` : 'PDF') : ((n.pages?.length || 1) + ' صفحة');
+    card.innerHTML = `<div class="cn-prev" style="${bg}">${bg ? '' : ico}</div><div class="cn-body"><div class="cn-title">${esc(n.title)}</div><div class="cn-meta"><span>${metaLabel}</span><button class="danger" data-del="${n.id}" style="padding:2px 6px;font-size:10px;">حذف</button></div></div>`;
+    card.onclick = e => { if (e.target.dataset.del) { e.stopPropagation(); openDialog({ title: 'حذف الدفتر', msg: `حذف "${n.title}"؟`, onOk: async () => { notes = notes.filter(x => x.id !== n.id); if (db) await delNote(n.id); renderHome(); } }); return; } openNote(n.id); };
+    g.appendChild(card);
+  });
+}
+function drawPaper(ctx, w, h, p) {
+  ctx.save(); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+  if (p === 'lined') { ctx.strokeStyle = '#cbd5e1'; for (let y = 70; y < h - 20; y += 34) { ctx.beginPath(); ctx.moveTo(24, y); ctx.lineTo(w - 24, y); ctx.stroke(); } ctx.strokeStyle = '#fca5a5'; ctx.beginPath(); ctx.moveTo(w - 68, 0); ctx.lineTo(w - 68, h); ctx.stroke(); }
+  else if (p === 'grid') { ctx.strokeStyle = '#e2e8f0'; for (let x = 0; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); } for (let y = 0; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); } }
+  else if (p === 'dotted') { ctx.fillStyle = '#94a3b8'; for (let x = 28; x < w; x += 28) for (let y = 28; y < h; y += 28) { ctx.beginPath(); ctx.arc(x, y, 1.3, 0, Math.PI * 2); ctx.fill(); } }
+  ctx.restore();
+}
+function applyZoom(rerender = true) {
+  document.getElementById('zoomVal').textContent = Math.round(zoom * 100) + '%';
+  pageObjects.forEach(p => {
+    p.card.style.width = Math.round(p.baseW * zoom) + 'px';
+    p.card.style.height = Math.round(p.baseH * zoom) + 'px';
+  });
+  if (rerender && loadedPdfDoc) {
+    clearTimeout(zoomRenderTimer);
+    zoomRenderTimer = setTimeout(() => {
+      renderAround(activePageIdx, true);
+    }, 220);
+  }
+}
+function fitToWidth() {
+  if (!pageObjects.length) return;
+  const p = pageObjects[activePageIdx] || pageObjects[0];
+  const av = editorStage.clientWidth - 24, bw = p.baseW;
+  if (av > 100 && bw > 0) {
+    zoom = Math.max(0.45, Math.min(2.2, av / bw));
+    applyZoom(true);
+  }
+}
+function updatePagePill() {
+  document.getElementById('pageInfo').textContent = `صفحة ${activePageIdx + 1} من ${pageObjects.length || 1}`;
+}
+function goToPage(idx) {
+  if (!pageObjects.length) return;
+  const target = Math.max(0, Math.min(pageObjects.length - 1, idx));
+  activePageIdx = target;
+  updatePagePill();
+  const p = pageObjects[target];
+  if (p) {
+    p.card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (loadedPdfDoc) renderAround(target, false);
+  }
+}
+function ensureDrawLive(p) {
+  if (!p || !p.lazy || p.drawLive) return;
+  const d = Math.min(window.devicePixelRatio || 1, 1.8);
+  const tw = Math.min(MAX_CANVAS_DIM, Math.round(p.baseW * d));
+  const th = Math.min(MAX_CANVAS_DIM, Math.round(p.baseH * d));
+  const sx = tw / p.baseW, sy = th / p.baseH;
+  p.drawCanvas.width = tw;
+  p.drawCanvas.height = th;
+  p.drawCtx.setTransform(sx, 0, 0, sy, 0, 0);
+  p.drawLive = true;
+  loadAnn(p);
+}
+function createPage(idx, bw, bh, lazy) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+  const card = document.createElement('div');
+  card.className = 'page-card';
+  card.style.width = Math.round(bw * zoom) + 'px';
+  card.style.height = Math.round(bh * zoom) + 'px';
+  card.dataset.pageIdx = idx;
+  const bgCanvas = document.createElement('canvas');
+  bgCanvas.className = 'bg-canvas';
+  bgCanvas.width = lazy ? 1 : Math.round(bw * dpr);
+  bgCanvas.height = lazy ? 1 : Math.round(bh * dpr);
+  const bgCtx = bgCanvas.getContext('2d');
+  if (!lazy) bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const drawCanvas = document.createElement('canvas');
+  drawCanvas.className = 'draw-canvas';
+  drawCanvas.width = lazy ? 1 : Math.round(bw * dpr);
+  drawCanvas.height = lazy ? 1 : Math.round(bh * dpr);
+  const drawCtx = drawCanvas.getContext('2d');
+  if (!lazy) drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawCanvas.style.pointerEvents = tool === 'pan' ? 'none' : 'auto';
+  drawCanvas.style.touchAction = (tool === 'pan' || penOnlyMode) ? 'pan-x pan-y' : 'none';
+  const badge = document.createElement('div');
+  badge.className = 'page-badge';
+  badge.textContent = idx + 1;
+  card.append(bgCanvas, drawCanvas, badge);
+  pagesContainer.appendChild(card);
+  const p = {
+    idx, card, bgCanvas, drawCanvas, bgCtx, drawCtx,
+    baseW: bw, baseH: bh, dpr,
+    undoStack: [], redoStack: [],
+    renderedBg: false, renderedScale: 0, rendering: false, renderTask: null,
+    lazy: !!lazy, drawLive: !lazy
+  };
+  bindDraw(p);
+  return p;
+}
+function loadAnn(p) {
+  if (!currentNote || !currentNote.pages) return;
+  const a = currentNote.pages[p.idx];
+  p.drawCtx.clearRect(0, 0, p.baseW, p.baseH);
+  if (a) {
+    const img = new Image();
+    img.onload = () => p.drawCtx.drawImage(img, 0, 0, p.baseW, p.baseH);
+    img.src = a;
+  }
+}
+function targetPdfScale(p, pgVp1) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+  const desired = (p.baseW / pgVp1.width) * dpr * Math.max(1.0, Math.min(zoom, 2.2));
+  const capW = MAX_CANVAS_DIM / pgVp1.width;
+  const capH = MAX_CANVAS_DIM / pgVp1.height;
+  return Math.max(0.5, Math.min(desired, capW, capH));
+}
+async function renderPdfPage(p, forceHighRes = false) {
+  if (!loadedPdfDoc || !p || p.disposed) return;
+  const docRef = loadedPdfDoc;
+  ensureDrawLive(p);
+  try {
+    const pg = await docRef.getPage(p.idx + 1);
+    if (loadedPdfDoc !== docRef || p.disposed) return;
+    const pgVp1 = pg.getViewport({ scale: 1 });
+    // Fix per-page dimensions if different from page 1 (e.g. landscape vs portrait)
+    const naturalW = Math.round(pgVp1.width * 1.5);
+    const naturalH = Math.round(pgVp1.height * 1.5);
+    if (Math.abs(p.baseW - naturalW) > 4 || Math.abs(p.baseH - naturalH) > 4) {
+      p.baseW = naturalW; p.baseH = naturalH;
+      p.card.style.width = Math.round(p.baseW * zoom) + 'px';
+      p.card.style.height = Math.round(p.baseH * zoom) + 'px';
+      if (p.drawLive) {
+        const d = Math.min(window.devicePixelRatio || 1, 1.8);
+        const tw = Math.min(MAX_CANVAS_DIM, Math.round(p.baseW * d));
+        const th = Math.min(MAX_CANVAS_DIM, Math.round(p.baseH * d));
+        p.drawCanvas.width = tw; p.drawCanvas.height = th;
+        p.drawCtx.setTransform(tw / p.baseW, 0, 0, th / p.baseH, 0, 0);
+        loadAnn(p);
+      }
+    }
+    const desiredScale = targetPdfScale(p, pgVp1);
+    if (p.renderedBg && !forceHighRes) return;
+    if (p.renderedBg && forceHighRes && Math.abs(desiredScale - p.renderedScale) < 0.25) return;
+
+    // Cancel any in-flight render on this same canvas cleanly
+    if (p.renderTask) {
+      try { p.renderTask.cancel(); } catch {}
+      p.renderTask = null;
+    }
+    p.rendering = true;
+    const vp = pg.getViewport({ scale: desiredScale });
+    const tw = Math.round(vp.width), th = Math.round(vp.height);
+    if (p.bgCanvas.width !== tw || p.bgCanvas.height !== th) {
+      p.bgCanvas.width = tw;
+      p.bgCanvas.height = th;
+    }
+    p.bgCtx.setTransform(1, 0, 0, 1, 0, 0);
+    p.bgCtx.fillStyle = '#ffffff';
+    p.bgCtx.fillRect(0, 0, tw, th);
+    const task = pg.render({ canvasContext: p.bgCtx, viewport: vp });
+    p.renderTask = task;
+    await task.promise;
+    if (p.renderTask === task) {
+      p.renderTask = null;
+      p.renderedBg = true;
+      p.renderedScale = desiredScale;
+      p.rendering = false;
+    }
+  } catch (err) {
+    p.rendering = false;
+    if (err && (err.name === 'RenderingCancelledException' || String(err).includes('cancelled'))) return;
+    console.warn('PDF render error on page', p.idx + 1, err);
+  }
+}
+function trimFarPdfPages(centerIdx) {
+  if (!loadedPdfDoc || pageObjects.length <= 18) return;
+  for (const p of pageObjects) {
+    if (Math.abs(p.idx - centerIdx) > 6 && p.renderedBg && !p.rendering) {
+      p.bgCanvas.width = 1;
+      p.bgCanvas.height = 1;
+      p.renderedBg = false;
+      p.renderedScale = 0;
+    }
+  }
+}
+function renderAround(centerIdx, forceHighRes = false) {
+  if (!loadedPdfDoc) return;
+  const order = [centerIdx, centerIdx + 1, centerIdx - 1, centerIdx + 2];
+  order.forEach(i => {
+    const p = pageObjects[i];
+    if (p) renderPdfPage(p, forceHighRes);
+  });
+  trimFarPdfPages(centerIdx);
+}
+let pageObs = null;
+function setupObs() {
+  if (pageObs) pageObs.disconnect();
+  pageObs = new IntersectionObserver(entries => {
+    let bestVisible = null;
+    entries.forEach(en => {
+      const idx = Number(en.target.dataset.pageIdx);
+      const p = pageObjects[idx];
+      if (!p) return;
+      if (en.isIntersecting) {
+        if (loadedPdfDoc) {
+          ensureDrawLive(p);
+          renderPdfPage(p, false);
+        }
+        if (!bestVisible || en.intersectionRatio > bestVisible.intersectionRatio) {
+          bestVisible = { idx, intersectionRatio: en.intersectionRatio };
+        }
+      }
+    });
+    if (bestVisible !== null) {
+      activePageIdx = bestVisible.idx;
+      updatePagePill();
+      renderBookmarks();
+      if (loadedPdfDoc) renderAround(activePageIdx, false);
+    }
+  }, { root: editorStage, rootMargin: '800px 0px', threshold: [0.01, 0.25, 0.5] });
+  pageObjects.forEach(p => pageObs.observe(p.card));
+}
+async function openNote(id) {
+  const n = notes.find(x => x.id === id); if (!n) return;
+  // Cleanly dispose previous PDF document & render tasks
+  pageObjects.forEach(p => { p.disposed = true; if (p.renderTask) { try { p.renderTask.cancel(); } catch {} } });
+  if (loadedPdfDoc) { try { loadedPdfDoc.destroy(); } catch {} loadedPdfDoc = null; }
+  currentNote = n; pageObjects = []; pagesContainer.innerHTML = ''; activePageIdx = 0; activePdfNoteId = n.id;
+  switchView('editorView');
+  document.getElementById('docTitleInput').value = n.title || 'دفتر';
+  toolDrawer.classList.add('collapsed'); toolFabBtn.textContent = '🧰';
+  if (n.category === 'pdf') {
+    document.getElementById('addPageBtn').style.display = 'none';
+    if (!window.pdfjsLib) {
+      showPdfLoading('مكتبة PDF.js غير محملة — تأكد من الاتصال بالإنترنت ثم أعد فتح الملف.', true);
+      return;
+    }
+    try {
+      showPdfLoading('جاري تجهيز ملف PDF...', false);
+      let buf = await getPdfBlob(n.id);
+      // Seamless migration for older PDFs saved inside notes store
+      if (!buf && n.pdfBuffer) {
+        buf = n.pdfBuffer;
+        if (db) {
+          await putPdfBlob(n.id, buf);
+          delete n.pdfBuffer;
+          await putNote(n);
+        }
+      }
+      if (!buf) {
+        showPdfLoading('تعذر العثور على بيانات ملف PDF المحفوظ. من فضلك استورده مرة أخرى.', true);
+        return;
+      }
+      const dataBytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+      loadedPdfDoc = await pdfjsLib.getDocument({ data: dataBytes, disableAutoFetch: true, disableStream: false }).promise;
+      if (activePdfNoteId !== n.id) { try { loadedPdfDoc.destroy(); } catch {} return; }
+      n.pageCount = loadedPdfDoc.numPages;
+      if (!n.pages || n.pages.length < loadedPdfDoc.numPages) {
+        const old = Array.isArray(n.pages) ? n.pages : [];
+        n.pages = new Array(loadedPdfDoc.numPages).fill(null);
+        for (let k = 0; k < old.length; k++) n.pages[k] = old[k];
+      }
+      const vp1 = (await loadedPdfDoc.getPage(1)).getViewport({ scale: 1.5 });
+      const bw = Math.round(vp1.width), bh = Math.round(vp1.height);
+      for (let i = 0; i < loadedPdfDoc.numPages; i++) {
+        pageObjects.push(createPage(i, bw, bh, true));
+      }
+      fitToWidth();
+      setupObs();
+      updatePagePill();
+      renderBookmarks();
+      if (pageObjects[0]) await renderPdfPage(pageObjects[0], true);
+      renderAround(0, false);
+      hidePdfLoading();
+    } catch (err) {
+      showPdfLoading('تعذر فتح ملف PDF: ' + (err && err.message ? err.message : err), true);
+    }
+  } else if (n.category === 'image' && n.bgImage) {
+    document.getElementById('addPageBtn').style.display = 'inline-flex';
+    const img = new Image();
+    img.onload = () => {
+      const bw = Math.min(1100, img.width), bh = Math.round(img.height * bw / img.width);
+      n.pages.forEach((_, i) => {
+        const p = createPage(i, bw, bh, false);
+        if (i === 0) p.bgCtx.drawImage(img, 0, 0, bw, bh);
+        else drawPaper(p.bgCtx, bw, bh, 'blank');
+        loadAnn(p);
+        pageObjects.push(p);
+      });
+      fitToWidth(); setupObs(); updatePagePill(); renderBookmarks();
+    };
+    img.onerror = () => showToast('تعذر فتح الصورة المحفوظة');
+    img.src = n.bgImage;
+  } else {
+    document.getElementById('addPageBtn').style.display = 'inline-flex';
+    n.pages.forEach((_, i) => {
+      const p = createPage(i, 794, 1123, false);
+      drawPaper(p.bgCtx, 794, 1123, n.paper || 'lined');
+      loadAnn(p);
+      pageObjects.push(p);
+    });
+    fitToWidth(); setupObs(); updatePagePill(); renderBookmarks();
+  }
+}
+function persist(p) {
+  p.touched = true; clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    if (!currentNote) return;
+    const url = p.drawCanvas.toDataURL('image/png');
+    currentNote.pages[p.idx] = url; currentNote.updatedAt = Date.now();
+    if (db) await putNote(currentNote);
+  }, 700);
+}
+function snap(c) { return new Promise(r => c.toBlob(r, 'image/png')); }
+function pushUndo(p) { if (p.undoStack.length > 15) p.undoStack.shift(); p.undoStack.push(snap(p.drawCanvas)); p.redoStack = []; }
+async function doUndo(p, from, to) { if (!from.length) return; const e = from.pop(); to.push(snap(p.drawCanvas)); const bl = await e; if (!bl) return; const bm = await createImageBitmap(bl); p.drawCtx.clearRect(0, 0, p.baseW, p.baseH); p.drawCtx.drawImage(bm, 0, 0, p.baseW, p.baseH); bm.close(); persist(p); }
+function bindDraw(p) {
+  const dc = p.drawCanvas, ctx = p.drawCtx; let draw = false, last = null, start = null, imgSnap = null;
+  function pos(e) { const r = dc.getBoundingClientRect(); return { x: (e.clientX - r.left) * (p.baseW / r.width), y: (e.clientY - r.top) * (p.baseH / r.height) }; }
+  function st() { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; if (tool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = size * 5; ctx.globalAlpha = 1; } else if (tool === 'highlighter' || tool === 'marker') { ctx.globalCompositeOperation = 'multiply'; ctx.strokeStyle = color; ctx.lineWidth = tool === 'marker' ? Math.max(20, size*7) : Math.max(14, size*5); ctx.globalAlpha = 0.4; } else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = color; ctx.lineWidth = size; ctx.globalAlpha = 1; } }
+  dc.addEventListener('pointerdown', e => {
+    if (typeof ensureDrawLive === 'function') ensureDrawLive(p);
+    activePageIdx = p.idx; updatePagePill();
+    if (tool === 'pan' || (penOnlyMode && e.pointerType === 'touch')) return;
+    const pt = pos(e);
+    if (tool === 'laser') { laserActive = true; laserTrail.push({ x: e.clientX, y: e.clientY, life: 1 }); return; }
+    if (tool === 'sticky') { addSticky(p, pt.x, pt.y); return; }
+    if (tool === 'text') { openDialog({ title: 'إضافة نص', input: true, onOk: txt => { if (!txt) return; pushUndo(p); ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = color; ctx.font = `700 ${Math.max(16, size * 4)}px Cairo, Arial`; ctx.textAlign = 'right'; ctx.fillText(txt, pt.x, pt.y); ctx.restore(); persist(p); } }); return; }
+    dc.setPointerCapture(e.pointerId); draw = true; last = start = pt;
+    if (tool !== 'tape') { pushUndo(p); if (tool === 'line' || tool === 'rect' || tool === 'shade') imgSnap = ctx.getImageData(0, 0, dc.width, dc.height); }
+  });
+  dc.addEventListener('pointermove', e => {
+    if (tool === 'laser' && laserActive) { laserTrail.push({ x: e.clientX, y: e.clientY, life: 1 }); return; }
+    if (!draw) return; const pt = pos(e);
+    if ((tool === 'line' || tool === 'rect' || tool === 'shade') && imgSnap) {
+      ctx.putImageData(imgSnap, 0, 0); ctx.save();
+      if (tool === 'shade') { ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = color; ctx.globalAlpha = 0.32; ctx.fillRect(start.x, start.y, pt.x - start.x, pt.y - start.y); }
+      else { ctx.strokeStyle = color; ctx.lineWidth = Math.max(2, size); ctx.beginPath(); if (tool === 'line') { ctx.moveTo(start.x, start.y); ctx.lineTo(pt.x, pt.y); } else ctx.rect(start.x, start.y, pt.x - start.x, pt.y - start.y); ctx.stroke(); }
+      ctx.restore(); return;
+    }
+    if (tool === 'tape') return;
+    ctx.save(); st(); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(pt.x, pt.y); ctx.stroke(); ctx.restore(); last = pt;
+  });
+  function end(e) {
+    if (tool === 'laser') { laserActive = false; return; } if (!draw) return;
+    if (tool === 'tape' && start) { const pt = pos(e); addTape(p, Math.min(start.x, pt.x), Math.min(start.y, pt.y), Math.max(44, Math.abs(pt.x - start.x)), Math.max(24, Math.abs(pt.y - start.y))); }
+    draw = false; imgSnap = null; persist(p);
+  }
+  dc.addEventListener('pointerup', end); dc.addEventListener('pointercancel', end);
+}
+function setTool(t) {
+  tool = t;
+  ['Pen','Marker','Highlighter','Shade','Line','Rect','Eraser','Text','Tape','Sticky','Laser','Pan'].forEach(n => document.getElementById('tool'+n)?.classList.toggle('active', n.toLowerCase() === t));
+  document.querySelectorAll('#quickTools [data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === t));
+  pageObjects.forEach(p => { p.drawCanvas.style.pointerEvents = t === 'pan' ? 'none' : 'auto'; p.drawCanvas.style.touchAction = (t === 'pan' || penOnlyMode) ? 'pan-x pan-y' : 'none'; });
+}
+['Pen','Marker','Highlighter','Shade','Line','Rect','Eraser','Text','Tape','Sticky','Laser','Pan'].forEach(n => document.getElementById('tool'+n).onclick = () => { setTool(n.toLowerCase()); if (n === 'Marker' || n === 'Shade') color = '#facc15'; });
+document.getElementById('quickTools').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.tool) setTool(b.dataset.tool); else if (b.dataset.act === 'undo') document.getElementById('undoBtn').onclick(); else if (b.dataset.act === 'redo') document.getElementById('redoBtn').onclick(); };
+document.getElementById('palmToggle').onclick = e => { penOnlyMode = !penOnlyMode; e.currentTarget.classList.toggle('active', penOnlyMode); setTool(tool); };
+document.getElementById('zoomInBtn').onclick = () => { zoom = Math.min(2.8, zoom + 0.15); applyZoom(true); };
+document.getElementById('zoomOutBtn').onclick = () => { zoom = Math.max(0.45, zoom - 0.15); applyZoom(true); };
+document.getElementById('fitWidthBtn').onclick = fitToWidth;
+document.getElementById('prevPageBtn')?.addEventListener('click', () => goToPage(activePageIdx - 1));
+document.getElementById('nextPageBtn')?.addEventListener('click', () => goToPage(activePageIdx + 1));
+document.getElementById('pageInfo')?.addEventListener('click', () => {
+  if (!pageObjects.length) return;
+  openDialog({
+    title: 'الانتقال إلى صفحة',
+    msg: `اكتب رقم الصفحة (من 1 إلى ${pageObjects.length})`,
+    input: true,
+    onOk: val => {
+      const num = parseInt(String(val || '').trim(), 10);
+      if (num >= 1 && num <= pageObjects.length) goToPage(num - 1);
+      else showToast('رقم صفحة غير صحيح');
+    }
+  });
+});
+editorStage?.addEventListener('wheel', e => {
+  if (e.ctrlKey) {
+    e.preventDefault();
+    zoom = Math.max(0.45, Math.min(2.8, zoom + (e.deltaY < 0 ? 0.12 : -0.12)));
+    applyZoom(true);
+  }
+}, { passive: false });
+document.getElementById('undoBtn').onclick = () => { const p = pageObjects[activePageIdx]; if (p) doUndo(p, p.undoStack, p.redoStack); };
+document.getElementById('redoBtn').onclick = () => { const p = pageObjects[activePageIdx]; if (p) doUndo(p, p.redoStack, p.undoStack); };
+document.getElementById('clearPageBtn').onclick = () => { const p = pageObjects[activePageIdx]; if (p) openDialog({ title: 'مسح الصفحة', msg: `مسح الكتابة في صفحة ${activePageIdx+1}؟`, onOk: () => { pushUndo(p); p.drawCtx.clearRect(0, 0, p.baseW, p.baseH); persist(p); } }); };
+document.getElementById('addPageBtn').onclick = async () => { if (!currentNote || currentNote.category === 'pdf') return; currentNote.pages.push(null); const p = createPage(currentNote.pages.length - 1, 794, 1123); drawPaper(p.bgCtx, 794, 1123, currentNote.paper || 'lined'); pageObjects.push(p); if (pageObs) pageObs.observe(p.card); if (db) await putNote(currentNote); p.card.scrollIntoView({ behavior: 'smooth' }); };
+document.getElementById('exportImgBtn').onclick = async () => { const p = pageObjects[activePageIdx]; if (!p) return; ensureDrawLive(p); if (loadedPdfDoc && !p.renderedBg) await renderPdfPage(p, true); const o = document.createElement('canvas'); o.width = Math.max(1, p.bgCanvas.width); o.height = Math.max(1, p.bgCanvas.height); const c = o.getContext('2d'); c.drawImage(p.bgCanvas, 0, 0); c.drawImage(p.drawCanvas, 0, 0, o.width, o.height); const a = document.createElement('a'); a.download = (currentNote.title || 'note') + `-p${activePageIdx+1}.png`; a.href = o.toDataURL('image/png'); a.click(); };
+// Fullscreen toggle button (both in quick bar & drawer!)
+async function toggleCNFullscreen() {
+  const full = document.body.classList.toggle('cn-fullscreen');
+  document.getElementById('zenBtn').textContent = full ? '✕ خروج من ملء الشاشة' : '⛶ فتح الشاشة كلها';
+  try { if (full) await document.documentElement.requestFullscreen(); else if (document.fullscreenElement) await document.exitFullscreen(); } catch {}
+  setTimeout(fitToWidth, 120);
+}
+document.getElementById('zenBtn').onclick = toggleCNFullscreen;
+document.getElementById('quickFullBtn').onclick = toggleCNFullscreen;
+document.getElementById('backHomeBtn').onclick = () => switchView('homeView');
+document.getElementById('goScheduleBtn').onclick = () => switchView('scheduleView');
+document.getElementById('docTitleInput').onchange = async e => { if (currentNote) { currentNote.title = e.target.value.trim() || 'دفتر'; if (db) await putNote(currentNote); } };
+document.querySelectorAll('.color-dot').forEach(d => d.onclick = () => { document.querySelectorAll('.color-dot').forEach(x => x.classList.remove('active')); d.classList.add('active'); color = d.dataset.color; });
+document.getElementById('customColor').oninput = e => color = e.target.value;
+document.getElementById('sizeSlider').oninput = e => { size = Number(e.target.value); document.getElementById('sizeVal').textContent = size; };
+document.querySelectorAll('.cat-tab').forEach(t => t.onclick = () => { document.querySelectorAll('.cat-tab').forEach(x => x.classList.remove('active')); t.classList.add('active'); currentCategory = t.dataset.cat; renderHome(); });
+document.getElementById('cnSearch').oninput = renderHome;
+document.getElementById('newNoteBtn').onclick = () => document.getElementById('newNoteModal').classList.add('open');
+document.getElementById('cancelNewBtn').onclick = () => document.getElementById('newNoteModal').classList.remove('open');
+document.getElementById('confirmNewBtn').onclick = async () => { const n = { id: 'n-' + Date.now(), title: document.getElementById('newTitle').value.trim() || 'دفتر جديد', category: document.getElementById('newCategory').value, paper: document.getElementById('newPaper').value, updatedAt: Date.now(), pages: [null] }; notes.unshift(n); if (db) await putNote(n); document.getElementById('newNoteModal').classList.remove('open'); openNote(n.id); };
+document.getElementById('importFileBtn').onclick = () => document.getElementById('fileInput').click();
+document.getElementById('fileInput').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+      if (f.size === 0) { showToast('الملف فارغ!'); return; }
+      const id = 'pdf-' + Date.now();
+      const buf = await f.arrayBuffer();
+      const n = { id, title: f.name.replace(/\.pdf$/i, ''), category: 'pdf', paper: 'blank', updatedAt: Date.now(), pages: [null] };
+      if (db) {
+        const okBlob = await putPdfBlob(id, buf);
+        const okNote = await putNote(n);
+        if (!okBlob || !okNote) { showToast('تحذير: مساحة التخزين قد تكون ممتلئة'); }
+      } else {
+        n.pdfBuffer = buf;
+      }
+      notes.unshift(n);
+      renderHome();
+      openNote(id);
+    } else if ((f.type || '').startsWith('image/')) {
+      const r = new FileReader();
+      r.onload = async () => {
+        const n = { id: 'img-' + Date.now(), title: f.name.replace(/\.[^.]+$/, ''), category: 'image', paper: 'blank', updatedAt: Date.now(), pages: [null], bgImage: r.result };
+        notes.unshift(n);
+        if (db) await putNote(n);
+        renderHome();
+        openNote(n.id);
+      };
+      r.onerror = () => showToast('تعذر قراءة الصورة');
+      r.readAsDataURL(f);
+    } else {
+      showToast('من فضلك اختر ملف PDF أو صورة');
+    }
+  } catch (err) {
+    showToast('تعذر استيراد الملف: ' + (err && err.message ? err.message : 'خطأ غير معروف'));
+  } finally {
+    e.target.value = '';
+  }
+};
+// Laser, Tape, Sticky, Bookmarks, Calc
+const lc = document.getElementById('laserCanvas'), lctx = lc.getContext('2d'); let laserActive = false, laserTrail = [];
+function rszL() { lc.width = window.innerWidth; lc.height = window.innerHeight; } window.addEventListener('resize', rszL); rszL();
+(function anim() { lctx.clearRect(0, 0, lc.width, lc.height); for (let i = 1; i < laserTrail.length; i++) { const a = laserTrail[i-1], b = laserTrail[i]; lctx.strokeStyle = `rgba(239,68,68,${b.life})`; lctx.lineWidth = 6 * b.life; lctx.lineCap = 'round'; lctx.beginPath(); lctx.moveTo(a.x, a.y); lctx.lineTo(b.x, b.y); lctx.stroke(); } laserTrail = laserTrail.map(p => ({ ...p, life: p.life - 0.045 })).filter(p => p.life > 0); requestAnimationFrame(anim); })();
+function addTape(p, x, y, w, h) { const el = document.createElement('div'); el.className = 'tape-strip'; el.style.cssText = `left:${x/p.baseW*100}%;top:${y/p.baseH*100}%;width:${w/p.baseW*100}%;height:${h/p.baseH*100}%;`; el.innerHTML = '<span>اضغط للإظهار</span><button class="tape-del">✕</button>'; el.onclick = e => { e.stopPropagation(); if (e.target.classList.contains('tape-del')) el.remove(); else el.classList.toggle('revealed'); }; p.card.appendChild(el); }
+const stCls = ['', 'green', 'pink', 'blue']; let stI = 0;
+function addSticky(p, x, y) { const el = document.createElement('div'); el.className = 'sticky-note ' + stCls[stI++ % 4]; el.style.cssText = `left:${Math.min(72,Math.max(2,x/p.baseW*100))}%;top:${Math.min(82,Math.max(2,y/p.baseH*100))}%;`; el.innerHTML = `<div class="sticky-head"><span>📌 ملحوظة</span><button class="sc">✕</button></div><textarea class="sticky-body" placeholder="اكتب هنا..."></textarea>`; el.querySelector('.sc').onclick = e => { e.stopPropagation(); el.remove(); }; el.addEventListener('pointerdown', e => e.stopPropagation()); p.card.appendChild(el); }
+function renderBookmarks() { const box = document.getElementById('bookmarksList'); if (!currentNote) return; const bms = (currentNote.bookmarks || []).sort((a,b)=>a-b); box.innerHTML = bms.length ? '' : '<span class="muted" style="font-size:11px;">لا توجد علامات</span>'; bms.forEach(i => { const c = document.createElement('div'); c.className = 'bm-chip' + (i === activePageIdx ? ' active' : ''); c.textContent = `صفحة ${i+1}`; c.onclick = () => pageObjects[i]?.card.scrollIntoView({ behavior: 'smooth' }); box.appendChild(c); }); }
+document.getElementById('toggleBookmarkBtn').onclick = async () => { if (!currentNote) return; currentNote.bookmarks = currentNote.bookmarks || []; const i = currentNote.bookmarks.indexOf(activePageIdx); if (i >= 0) currentNote.bookmarks.splice(i, 1); else currentNote.bookmarks.push(activePageIdx); if (db) await putNote(currentNote); renderBookmarks(); };
+document.getElementById('openCalcBtn').onclick = () => document.getElementById('calcWidget').classList.toggle('open');
+document.getElementById('closeCalcBtn').onclick = () => document.getElementById('calcWidget').classList.remove('open');
+let calcExpr = '';
+document.querySelectorAll('#calcWidget [data-c]').forEach(b => b.onclick = () => { const v = b.dataset.c; if (v === 'C') calcExpr = ''; else if (v === '=') { try { calcExpr = String(Function('"use strict";return (' + calcExpr + ')')()); } catch { calcExpr = 'خطأ'; } } else calcExpr += v; document.getElementById('calcDisplay').value = calcExpr || '0'; });
+// Shortcuts
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); togglePomo(); }
+  else if (e.key.toLowerCase() === 'm') stopAllAud();
+});
+// Init
+updatePomoUI();
+pushChat('أهلاً بيك! كل الأدوات موجودة هنا في مكان واحد: الجدول، CollaNote، Study With Me، والراحة والترفيه.');
+renderSchedule();
+initCN();
+initMem();
+// ==================== HIGH-TASTE EXTRAS: Quote Strip, Live Countdown, Quick-Win, Warmth Filter & Command Palette (Ctrl+K) ====================
+(function initTasteExtras() {
+  // 1) Rotating Egyptian-friendly study nudges
+  const quotes = [
+    'خطوة صغيرة دلوقتي أحسن من خطة مثالية بكرة.',
+    'ابدأ بـ 10 دقايق بس… عقلك هيكمل الباقي لوحده.',
+    'كل مسألة بتحلها النهارده بتشيل هم كبير ليلة الامتحان.',
+    'خد نفس عميق، ركّز في مهمة واحدة بس دلوقتي.',
+    'الإنجاز مش إنك تكون مثالي، الإنجاز إنك ما توقفش.',
+    'كوباية مية + موبايل بعيد + 25 دقيقة تركيز = فرق ضخم.',
+    'أنت أقرب بكتير مما تتخيل — خلّص أسهل حتة الأول.',
+    'الدماغ بتحب المكافآت: خلّص جلسة واحتفل باستراحة حقيقية.'
+  ];
+  let qIdx = Math.floor(Math.random() * quotes.length);
+  const qEl = document.getElementById('dailyQuoteText');
+  const setQ = (i) => { if (qEl) qEl.textContent = quotes[(i + quotes.length) % quotes.length]; };
+  setQ(qIdx);
+  const qBtn = document.getElementById('quoteShuffleBtn');
+  if (qBtn) qBtn.onclick = () => { qIdx = (qIdx + 1) % quotes.length; setQ(qIdx); };
+  // 2) Live Countdown to Thursday 2026-12-24 00:00 (local time)
+  const cdEl = document.getElementById('thuCountdown');
+  function updateCountdown() {
+    if (!cdEl) return;
+    const target = new Date(2026, 11, 31, 23, 59, 0);
+    const diff = target - new Date();
+    if (diff <= 0) {
+      cdEl.textContent = '🎯 يوم الخميس وصل — بالتوفيق!';
+      return;
+    }
+    const hrs = Math.floor(diff / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    cdEl.textContent = `⏳ باقي على 31/12 (الختام): ${hrs}س ${mins}د`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 30000);
+  // 3) Quick-Win button: pick shortest unfinished task to break procrastination
+  const qwBtn = document.getElementById('quickWinBtn');
+  if (qwBtn) {
+    qwBtn.onclick = () => {
+      const todos = (typeof tasks !== 'undefined' ? tasks : []).filter(t => !t.done);
+      if (!todos.length) return showToast('عاش! مفيش مهام متبقية 🎉');
+      const shortest = todos.slice().sort((a, b) => (a.duration || 30) - (b.duration || 30))[0];
+      const d = Math.max(10, Math.min(50, Math.round((shortest.duration || 25) / (typeof speed !== 'undefined' ? speed : 1))));
+      if (typeof stopPomo === 'function') stopPomo();
+      if (typeof pomoPreset !== 'undefined') pomoPreset = d;
+      if (typeof pomoSec !== 'undefined') pomoSec = d * 60;
+      if (typeof updatePomoUI === 'function') updatePomoUI();
+      showToast(`⚡ أسرع مهمة: ${shortest.title.slice(0, 32)} (${d}د)`);
+      if (typeof pushChat === 'function') pushChat(`ابدأ بالأسهل عشان تسخن: "${shortest.title}" — ظبطتلك المؤقت على ${d} دقيقة!`);
+    };
+  }
+  // 4) Night Warmth eye-comfort filter (persisted)
+  const wSlider = document.getElementById('warmthSlider');
+  const wVal = document.getElementById('warmthVal');
+  const wOverlay = document.getElementById('nightWarmthOverlay');
+  function applyWarmth(v) {
+    const n = Math.max(0, Math.min(45, Number(v) || 0));
+    const pct = n / 45; // 0..1
+    if (wOverlay) wOverlay.style.background = `rgba(255, 145, 35, ${(pct * 0.24).toFixed(3)})`;
+    // Also softly dim bright whites & warm blue light (works great on PDFs in CollaNote!)
+    document.body.style.filter = n > 0 ? `sepia(${(pct * 0.35).toFixed(2)}) brightness(${(1 - pct * 0.14).toFixed(2)})` : '';
+    if (wVal) wVal.textContent = `${Math.round(pct * 100)}%`;
+    try { localStorage.setItem('study_os_warmth', String(n)); } catch {}
+  }
+  try {
+    const savedW = localStorage.getItem('study_os_warmth');
+    if (savedW && wSlider) { wSlider.value = savedW; applyWarmth(savedW); }
+  } catch {}
+  if (wSlider) wSlider.oninput = (e) => applyWarmth(e.target.value);
+  // 5) Subtle Pomodoro running glow on nav timer button
+  setInterval(() => {
+    const btn = document.getElementById('navTimerBtn');
+    if (!btn) return;
+    const running = typeof pomoInt !== 'undefined' && !!pomoInt;
+    btn.classList.toggle('pomo-running', running);
+  }, 500);
+  // 6) Command Palette (Ctrl+K / Cmd+K)
+  const backdrop = document.getElementById('cmdBackdrop');
+  const input = document.getElementById('cmdInput');
+  const listEl = document.getElementById('cmdList');
+  const commands = [
+    { label: '📅 فتح جدول المهام', kbd: '1', run: () => document.querySelector('[data-view="scheduleView"]')?.click() },
+    { label: '📒 فتح المشغل والدفاتر (CollaNote)', kbd: '2', run: () => document.querySelector('[data-view="homeView"]')?.click() },
+    { label: '🎥 فتح Study With Me', kbd: '3', run: () => document.querySelector('[data-view="swmView"]')?.click() },
+    { label: '🎮 فتح الراحة والترفيه', kbd: '4', run: () => document.querySelector('[data-view="funView"]')?.click() },
+    { label: '📊 فتح الإحصائيات', kbd: '5', run: () => document.querySelector('[data-view="statsView"]')?.click() },
+    { label: '⏱️ تشغيل / إيقاف البومودورو', kbd: 'Space', run: () => document.getElementById('navTimerBtn')?.click() },
+    { label: '⚡ اختيار أسرع مهمة لكسر التسويف', kbd: 'W', run: () => document.getElementById('quickWinBtn')?.click() },
+    { label: '⛶ فتح الشاشة الكاملة للمشغل', kbd: 'F', run: () => { document.querySelector('[data-view="homeView"]')?.click(); setTimeout(() => document.getElementById('quickFullBtn')?.click(), 60); } },
+    { label: '🌧️ تشغيل صوت المطر', kbd: 'R', run: () => document.getElementById('quickRain')?.click() },
+    { label: '☕ تشغيل خلطة مطر + كافيه', kbd: 'C', run: () => document.getElementById('mixCozyBtn')?.click() },
+    { label: '🔇 كتم كل الأصوات', kbd: 'M', run: () => document.getElementById('quickMute')?.click() },
+    { label: '🎨 تغيير الثيم', kbd: 'T', run: () => document.getElementById('themeBtn')?.click() },
+    { label: '🤖 ابعت تحديثك لـ Gemini', kbd: 'G', run: () => document.getElementById('geminiSyncBtn')?.click() },
+    { label: '🎥 تكبير شاشة Study With Me', kbd: 'S', run: () => { document.querySelector('[data-view="swmView"]')?.click(); setTimeout(() => document.getElementById('swmFullBtn')?.click(), 60); } }
+  ];
+  function renderCmds(q = '') {
+    const f = q.trim().toLowerCase();
+    const hits = f ? commands.filter(c => c.label.toLowerCase().includes(f)) : commands;
+    listEl.innerHTML = hits.length
+      ? hits.map((c, i) => `<button class="cmd-item" data-cmd-idx="${commands.indexOf(c)}"><span>${c.label}</span><span class="cmd-kbd">${c.kbd}</span></button>`).join('')
+      : '<div style="padding:14px;text-align:center;color:var(--muted);font-size:12.5px;">مفيش أمر مطابق</div>';
+    listEl.querySelectorAll('[data-cmd-idx]').forEach(btn => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.cmdIdx);
+        closeCmd();
+        commands[idx]?.run();
+      };
+    });
+  }
+  function openCmd() {
+    backdrop.classList.add('open');
+    input.value = '';
+    renderCmds('');
+    setTimeout(() => input.focus(), 20);
+  }
+  function closeCmd() { backdrop.classList.remove('open'); }
+  document.getElementById('cmdBtn')?.addEventListener('click', openCmd);
+  backdrop?.addEventListener('click', (e) => { if (e.target === backdrop) closeCmd(); });
+  input?.addEventListener('input', () => renderCmds(input.value));
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      backdrop.classList.contains('open') ? closeCmd() : openCmd();
+    } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+      closeCmd();
+    }
+  });
+})();
+// ==================== SMART CALENDAR REBALANCER (Starts from Today: 2026-12-23) ====================
+(function initSmartCalendar() {
+  function isoAddDays(baseIso, add) {
+    const p = baseIso.split('-').map(Number);
+    const dt = new Date(p[0], p[1] - 1, p[2] + add);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+  const subjRank = { English: 0, Chemistry: 1, Arabic: 2, Physics: 3, Math: 4, 'غير مصنّف': 5 };
+  function smartRebalance() {
+    if (typeof tasks === 'undefined' || !Array.isArray(tasks)) return;
+    const baseDate = '2026-12-23';
+    const maxRealMinPerDay = 360; // 6 realistic study hours/day at selected speed
+    const todos = tasks.filter(t => !t.done && !t.fixedDate && !t.archived).slice().sort((a, b) => {
+      const ra = subjRank[a.subject] ?? 5, rb = subjRank[b.subject] ?? 5;
+      if (ra !== rb) return ra - rb;
+      return (a.duration || 30) - (b.duration || 30);
+    });
+    if (!todos.length) return showToast('ممتاز! كل المهام خلصت 🎉');
+    let dayOffset = 0, usedToday = 0;
+    const spd = typeof speed !== 'undefined' ? speed : 1.5;
+    for (const t of todos) {
+      const eff = Math.max(10, Math.round((t.duration || 30) / spd));
+      if (usedToday > 0 && usedToday + eff > maxRealMinPerDay) {
+        dayOffset++;
+        usedToday = 0;
+      }
+      const newDate = isoAddDays(baseDate, dayOffset);
+      t.date = newDate;
+      t.day = typeof dayFromDate === 'function' ? dayFromDate(newDate) : '';
+      usedToday += eff;
+    }
+    if (typeof saveJ === 'function' && typeof STORE_TASKS !== 'undefined') saveJ(STORE_TASKS, tasks);
+    if (typeof renderSchedule === 'function') renderSchedule();
+    showToast(`✅ تم ترتيب ${todos.length} مهمة على ${dayOffset + 1} أيام بحد أقصى 6س/يوم`);
+    if (typeof pushChat === 'function') pushChat(`رتّبت لك التقويم من النهارده بواقع 6 ساعات/يوم بالسرعة ${spd}× عشان الدنيا تبقى مريحة ومش ضاغطة!`);
+  }
+  document.getElementById('rebalanceBtn')?.addEventListener('click', smartRebalance);
+  document.getElementById('overdueFixBtn')?.addEventListener('click', smartRebalance);
+})();
+// ==================== FLOATING PINNED STUDY WITH ME MINI-PLAYER (Always Works Inside App) ====================
+(function initFloatingSwm() {
+  const dock = document.getElementById('miniSwmDock');
+  const head = document.getElementById('miniSwmHead');
+  const miniCanvas = document.getElementById('miniSwmCanvas');
+  const miniVideo = document.getElementById('miniSwmVideo');
+  const mainVideo = document.getElementById('localVideo');
+  const titleEl = document.getElementById('miniSwmTitle');
+  if (!dock || !miniCanvas) return;
+  const ctx = miniCanvas.getContext('2d');
+  const drops = Array.from({ length: 55 }, () => ({ x: Math.random() * 480, y: Math.random() * 270, s: 3 + Math.random() * 5, l: 8 + Math.random() * 14 }));
+  const embers = Array.from({ length: 34 }, () => ({ x: 160 + Math.random() * 160, y: 240 + Math.random() * 30, v: 0.7 + Math.random() * 1.4, r: 1.5 + Math.random() * 2.8 }));
+  let t = 0;
+  function drawMini() {
+    requestAnimationFrame(drawMini);
+    if (!dock.classList.contains('show') || dock.classList.contains('collapsed') || miniCanvas.style.display === 'none') return;
+    t += 0.02;
+    const W = miniCanvas.width, H = miniCanvas.height;
+    const sc = typeof swmScene !== 'undefined' ? swmScene : 'rain';
+    if (sc === 'fire') {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#1a0c0a'); g.addColorStop(0.65, '#3b150d'); g.addColorStop(1, '#1c0a07');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const fg = ctx.createRadialGradient(W / 2, H - 30, 12, W / 2, H - 30, 175 + Math.sin(t * 6) * 14);
+      fg.addColorStop(0, 'rgba(251,146,60,0.65)'); fg.addColorStop(0.5, 'rgba(234,88,12,0.28)'); fg.addColorStop(1, 'rgba(234,88,12,0)');
+      ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H);
+      for (const e of embers) {
+        e.y -= e.v; e.x += Math.sin(t * 3 + e.y * 0.05) * 0.8;
+        if (e.y < 35) { e.y = 260; e.x = 170 + Math.random() * 140; }
+        ctx.fillStyle = 'rgba(253,224,71,0.75)';
+        ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (sc === 'cafe') {
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#271710'); g.addColorStop(1, '#4b2a19');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    } else if (sc === 'dawn') {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#1e1b4b'); g.addColorStop(0.6, '#7c3aed'); g.addColorStop(1, '#fb923c');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    } else {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#091020'); g.addColorStop(1, '#1e293b');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(148,197,255,0.34)'; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (const d of drops) {
+        ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 3, d.y + d.l);
+        d.y += d.s; if (d.y > H) { d.y = -15; d.x = Math.random() * W; }
+      }
+      ctx.stroke();
+    }
+    const cur = typeof pomoSec !== 'undefined' ? pomoSec : 1500;
+    const mm = String(Math.floor(cur / 60)).padStart(2, '0');
+    const ss = String(cur % 60).padStart(2, '0');
+    ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.textAlign = 'center';
+    ctx.font = '800 42px system-ui, sans-serif';
+    ctx.fillText(`${mm}:${ss}`, W / 2, H / 2 + 8);
+    ctx.font = '600 13px system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(226,232,240,0.88)';
+    const running = typeof pomoInt !== 'undefined' && !!pomoInt;
+    ctx.fillText(running ? 'تركيز شغال معايا 🔥' : 'Study With Me • جاهز', W / 2, H / 2 + 38);
+  }
+  drawMini();
+  
+  document.getElementById('swmPinBtn')?.addEventListener('click', () => {
+    dock.classList.add('show');
+    dock.classList.remove('collapsed');
+    if (mainVideo && mainVideo.style.display === 'block' && mainVideo.src) {
+      miniCanvas.style.display = 'none';
+      miniVideo.style.display = 'block';
+      miniVideo.src = mainVideo.src;
+      miniVideo.currentTime = mainVideo.currentTime || 0;
+      miniVideo.play().catch(() => {});
+      titleEl.textContent = '📂 فيديو المذاكرة المثبّت';
+    } else {
+      miniVideo.style.display = 'none';
+      try { miniVideo.pause(); } catch {}
+      miniCanvas.style.display = 'block';
+      titleEl.textContent = '🌌 Study With Me مثبّت';
+    }
+    showToast('📌 تم تثبيت المشغل — بدّل للدفاتر أو الجدول وهيفضل شغال معاك!');
+  });
+  document.getElementById('miniSwmCollapse')?.addEventListener('click', () => dock.classList.toggle('collapsed'));
+  document.getElementById('miniSwmClose')?.addEventListener('click', () => {
+    dock.classList.remove('show');
+    try { miniVideo.pause(); } catch {}
+  });
+  // Smooth drag support (mouse & touch for tablet!)
+  let drag = null;
+  head.addEventListener('pointerdown', (e) => {
+    if (e.target.tagName === 'BUTTON') return;
+    const r = dock.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const x = Math.max(8, Math.min(window.innerWidth - dock.offsetWidth - 8, e.clientX - drag.dx));
+    const y = Math.max(8, Math.min(window.innerHeight - dock.offsetHeight - 8, e.clientY - drag.dy));
+    dock.style.left = x + 'px';
+    dock.style.top = y + 'px';
+    dock.style.bottom = 'auto';
+  });
+  head.addEventListener('pointerup', () => { drag = null; });
+})();
+// Custom Focus & Break Duration handlers (saved in localStorage)
+document.getElementById('applyCustomPomoBtn')?.addEventListener('click', () => {
+  const f = Math.max(1, Math.min(300, Number(document.getElementById('customFocusInp')?.value) || 25));
+  const b = Math.max(1, Math.min(120, Number(document.getElementById('customBreakInp')?.value) || 5));
+  pomoFocusMin = f;
+  pomoBreakMin = b;
+  savePomoCfg();
+  stopPomo();
+  setPomoPhase('focus', false);
+  showToast(`✅ تم الضبط: تركيز ${f}د / بريك ${b}د`);
+  pushChat(`تمام! ظبّطتلك النظام على ${f} دقيقة مذاكرة وبعدها ${b} دقيقة راحة.`);
+});
+document.getElementById('pomo2hPreset')?.addEventListener('click', () => {
+  pomoFocusMin = 120;
+  pomoBreakMin = 30;
+  savePomoCfg();
+  stopPomo();
+  setPomoPhase('focus', false);
+  document.querySelectorAll('.p-btn').forEach(x => x.classList.remove('active'));
+  document.getElementById('pomo2hPreset')?.classList.add('active');
+  showToast('🔥 تم الضبط: ساعتين مذاكرة + نص ساعة بريك');
+  pushChat('حلو جداً: ساعتين تركيز عميق وبعدها نص ساعة راحة كاملة!');
+});
+document.getElementById('swmBreakBtn')?.addEventListener('click', () => {
+  stopPomo();
+  const next = pomoPhase === 'break' ? 'focus' : 'break';
+  setPomoPhase(next, true);
+  if (typeof swmShowBuddy === 'function') {
+    swmShowBuddy(next === 'break' ? `حوّلنا لبريك ${pomoBreakMin} دقيقة — افصل وارتاح ☕` : `رجعنا للتركيز (${pomoFocusMin} دقيقة) — يلا بينا 🔥`);
+  }
+});
+// ==================== ARCHIVE DRAWER & QUICK TABLET CONTROLS ====================
+function renderArchiveDrawer() {
+  const listEl = document.getElementById('archiveList');
+  const badgeEl = document.getElementById('archiveCountBadge');
+  if (!listEl) return;
+  const archived = tasks.filter(t => !!t.archived);
+  if (badgeEl) badgeEl.textContent = String(archived.length);
+  if (!archived.length) {
+    listEl.innerHTML = '<div class="muted" style="font-size:12px;padding:10px;">الأرشيف فاضي حالياً — تقدر تنقل أي مهمة هنا بزر 📦.</div>';
+    return;
+  }
+  listEl.innerHTML = archived.map(t => `
+    <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:7px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <span class="pill ${pillCls(t.subject)}">${esc(t.subject)}</span>
+        <button data-adl="${esc(t.id)}" title="حذف" style="padding:2px 6px;font-size:11px;">🗑️</button>
+      </div>
+      <div style="font-size:12.5px;font-weight:700;">${esc(t.title)}</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+        <input type="number" min="5" max="600" value="${t.duration || 60}" data-adur="${esc(t.id)}" class="inp num" style="width:62px;padding:4px 6px;font-size:11.5px;" title="المدة بالدقائق" />
+        <input type="date" value="2026-12-30" data-adate="${esc(t.id)}" class="inp num" style="flex:1;min-width:120px;padding:4px 6px;font-size:11px;" />
+        <button class="primary" data-arest="${esc(t.id)}" style="padding:5px 9px;font-size:11px;white-space:nowrap;">＋ أنزلها في الجدول</button>
+      </div>
+    </div>
+  `).join('');
+  listEl.querySelectorAll('[data-arest]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.arest;
+      const t = tasks.find(x => String(x.id) === id);
+      if (!t) return;
+      const durInp = listEl.querySelector(`[data-adur="${CSS.escape(id)}"]`);
+      const dtInp = listEl.querySelector(`[data-adate="${CSS.escape(id)}"]`);
+      t.duration = Math.max(5, Number(durInp?.value) || t.duration || 60);
+      t.date = dtInp?.value || '2026-12-30';
+      t.day = typeof dayFromDate === 'function' ? dayFromDate(t.date) : '';
+      t.archived = false;
+      saveJ(STORE_TASKS, tasks);
+      renderSchedule();
+      showToast(`✅ تمت إضافة «${t.title.slice(0, 26)}» ليوم ${t.date}`);
+    };
+  });
+  listEl.querySelectorAll('[data-adl]').forEach(btn => {
+    btn.onclick = () => {
+      tasks = tasks.filter(x => String(x.id) !== btn.dataset.adl);
+      saveJ(STORE_TASKS, tasks);
+      renderSchedule();
+      showToast('تم الحذف من الأرشيف');
+    };
+  });
+}
+// Wrap renderSchedule so archive & quick buttons stay synced after every render
+const _origRenderSchedule = renderSchedule;
+renderSchedule = function() {
+  _origRenderSchedule();
+  renderArchiveDrawer();
+  document.querySelectorAll('[data-arc]').forEach(b => {
+    b.onclick = () => {
+      const t = tasks.find(x => String(x.id) === b.dataset.arc);
+      if (!t) return;
+      t.archived = true;
+      saveJ(STORE_TASKS, tasks);
+      renderSchedule();
+      showToast('📦 تم نقل المهمة للأرشيف');
+    };
+  });
+  document.querySelectorAll('[data-mv]').forEach(b => {
+    b.onclick = () => {
+      const t = tasks.find(x => String(x.id) === b.dataset.mv);
+      if (!t || !t.date) return;
+      const dir = Number(b.dataset.dir) || 1;
+      const p = t.date.split('-').map(Number);
+      const nd = new Date(p[0], p[1] - 1, p[2] + dir);
+      const iso = `${nd.getFullYear()}-${String(nd.getMonth()+1).padStart(2,'0')}-${String(nd.getDate()).padStart(2,'0')}`;
+      t.date = iso;
+      t.day = typeof dayFromDate === 'function' ? dayFromDate(iso) : '';
+      saveJ(STORE_TASKS, tasks);
+      renderSchedule();
+      showToast(`↔️ اتنقلت ليوم ${t.day} ${iso.slice(5)}`);
+    };
+  });
+};
+document.getElementById('addArchiveTaskBtn')?.addEventListener('click', () => {
+  const newItem = {
+    id: 'arc_' + Date.now(),
+    subject: 'Chemistry',
+    title: 'حصة جديدة (لسه منزلتش)',
+    duration: 90,
+    date: '',
+    day: '',
+    source: 'أرشيف',
+    done: false,
+    sharhDone: false,
+    halDone: false,
+    archived: true
+  };
+  tasks.push(newItem);
+  saveJ(STORE_TASKS, tasks);
+  renderSchedule();
+  showToast('📦 تمت الإضافة للأرشيف — عدّلها أو نزّلها وقت ما تنزل');
+});
+// Trigger initial sync for archive drawer
+renderSchedule();
+// ==================== GEMINI HANDOFF SNAPSHOT ("ابعت تحديثك لـ Gemini") ====================
+(function initGeminiSync() {
+  const modal = document.getElementById('geminiModal');
+  const box = document.getElementById('geminiSummaryBox');
+  const noteInp = document.getElementById('geminiNoteInp');
+  if (!modal || !box) return;
+  function buildSnapshot() {
+    const now = new Date();
+    const dtStr = now.toLocaleString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    const isoToday = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    const spd = typeof speed !== 'undefined' ? speed : 1.5;
+    const active = (typeof tasks !== 'undefined' ? tasks : []).filter(t => !t.archived);
+    const archived = (typeof tasks !== 'undefined' ? tasks : []).filter(t => !!t.archived);
+    const done = active.filter(t => t.done);
+    const todo = active.filter(t => !t.done);
+    const todayTodo = todo.filter(t => t.date === isoToday);
+    const bySubj = {};
+    for (const t of todo) {
+      bySubj[t.subject] = (bySubj[t.subject] || 0) + (t.duration || 0);
+    }
+    const subjLines = Object.entries(bySubj)
+      .sort((a, b) => b[1] - a[1])
+      .map(([s, m]) => `- ${s}: ${Math.round(m/60*10)/10}س خام (~${Math.round((m/spd)/60*10)/10}س على ${spd}×)`);
+    const recentDone = done.slice(-5).map(t => `✅ ${t.subject}: ${t.title}`).join('\n');
+    const todayLines = todayTodo.length
+      ? todayTodo.map(t => `- ${t.subject}: ${t.title} (${t.duration}د)`).join('\n')
+      : '- مفيش مهام متبقية النهارده';
+    const note = (noteInp?.value || '').trim();
+    return [
+      `تحديث مذاكرة لـ Gemini (${dtStr})`,
+      note ? `حالتي/طلبي: ${note}` : `حالتي/طلبي: نظّم لي باقي اليوم والأيام الجاية بشكل مريح`,
+      ``,
+      `📊 الإنجاز الكلي: ${done.length}/${active.length} مهمة (${active.length ? Math.round(done.length/active.length*100) : 0}%)`,
+      `⏱️ إعدادات البومودورو: تركيز ${typeof pomoFocusMin !== 'undefined' ? pomoFocusMin : 25}د / بريك ${typeof pomoBreakMin !== 'undefined' ? pomoBreakMin : 5}د | سرعة المشاهدة: ${spd}×`,
+      archived.length ? `📦 في الأرشيف (لسه منزلتش): ${archived.length} مهام` : '',
+      ``,
+      `المتبقي لكل مادة:`,
+      ...subjLines,
+      ``,
+      `مهام النهارده المتبقية (${isoToday}):`,
+      todayLines,
+      recentDone ? `\nآخر حاجات خلصتها:\n${recentDone}` : ''
+    ].filter(x => x !== undefined && x !== '').join('\n');
+  }
+  function openGeminiModal() {
+    box.value = buildSnapshot();
+    modal.classList.add('open');
+  }
+  function closeGeminiModal() { modal.classList.remove('open'); }
+  window.openGeminiModal = openGeminiModal; document.getElementById('geminiSyncBtn')?.addEventListener('click', () => { try { openGeminiModal(); } catch(err) { showToast('حصل خطأ بسيط، جرّب تاني'); } });
+  document.getElementById('geminiCloseBtn')?.addEventListener('click', closeGeminiModal);
+  document.getElementById('geminiRefreshBtn')?.addEventListener('click', () => { box.value = buildSnapshot(); });
+  noteInp?.addEventListener('input', () => { box.value = buildSnapshot(); });
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeGeminiModal(); });
+  document.querySelectorAll('.gem-mood').forEach(b => {
+    b.onclick = () => {
+      if (noteInp) noteInp.value = b.dataset.mood || '';
+      box.value = buildSnapshot();
+    };
+  });
+  document.getElementById('geminiCopyBtn')?.addEventListener('click', async () => {
+    box.value = buildSnapshot();
+    try {
+      await navigator.clipboard.writeText(box.value);
+      showToast('📋 اتنسخ! الصقه لـ Gemini في الشات دلوقتي');
+    } catch {
+      box.select();
+      document.execCommand?.('copy');
+      showToast('📋 اتنسخ! الصقه لـ Gemini في الشات');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeGeminiModal();
+  });
+})();
+</script>
+
+<script>
+/* ===== YouTube integration patch: isolated keys, no existing app data is cleared ===== */
+(function initStudyOSYouTube() {
+  'use strict';
+  const KEY = 'studyOS.swm.youtube.lastUrl.v1';
+  const input = document.getElementById('swmYoutubeUrl');
+  const loadBtn = document.getElementById('swmYoutubeLoad');
+  const openBtn = document.getElementById('swmYoutubeOpen');
+  const fallbackOpen = document.getElementById('swmYoutubeFallbackOpen');
+  const fallback = document.getElementById('swmYoutubeFallback');
+  const status = document.getElementById('swmYoutubeStatus');
+  const host = document.getElementById('swmYoutubeHost');
+  const stage = document.getElementById('swmStageWrap');
+  const dock = document.getElementById('miniSwmDock');
+  const miniStage = document.getElementById('miniSwmStage');
+  const miniCanvas = document.getElementById('miniSwmCanvas');
+  const miniVideo = document.getElementById('miniSwmVideo');
+  const mainVideo = document.getElementById('localVideo');
+  const canvas = document.getElementById('swmCanvas');
+  if (!input || !loadBtn || !host || !stage) return;
+
+  let current = null;
+  let player = null;
+  let pinned = false;
+  let apiPromise = null;
+  let rawFrame = null;
+
+  try { input.value = localStorage.getItem(KEY) || ''; } catch (_) {}
+
+  function say(message) { if (status) status.textContent = message; }
+  function showFallback(message) {
+    if (fallback) fallback.hidden = false;
+    say(message || 'تعذر التضمين. استخدم زر فتح YouTube.');
+  }
+  function hideFallback() { if (fallback) fallback.hidden = true; }
+
+  function parseYouTube(raw) {
+    let u;
+    try { u = new URL(raw.trim()); } catch (_) { throw new Error('الرابط غير صحيح. الصق رابط YouTube كاملًا.'); }
+    const hostName = u.hostname.toLowerCase().replace(/^www\./, '').replace(/^m\./, '');
+    const allowed = ['youtube.com','youtu.be','youtube-nocookie.com','music.youtube.com'];
+    if (!allowed.includes(hostName) && !hostName.endsWith('.youtube.com')) {
+      throw new Error('الرابط ليس من YouTube.');
+    }
+    const parts = u.pathname.split('/').filter(Boolean);
+    let videoId = '';
+    let playlistId = u.searchParams.get('list') || '';
+    let start = u.searchParams.get('start') || u.searchParams.get('t') || '';
+    if (hostName === 'youtu.be') videoId = parts[0] || '';
+    else if (u.pathname === '/watch') videoId = u.searchParams.get('v') || '';
+    else if (['shorts','live','embed','v'].includes(parts[0])) videoId = parts[1] || '';
+    else if (parts[0] === 'playlist') playlistId = playlistId || u.searchParams.get('list') || '';
+    if (videoId && !/^[A-Za-z0-9_-]{11}$/.test(videoId)) throw new Error('معرّف الفيديو غير صالح.');
+    if (!videoId && !playlistId) throw new Error('لم أجد معرّف فيديو أو قائمة تشغيل في الرابط.');
+    return { videoId, playlistId, start };
+  }
+
+  function youtubeUrl() {
+    if (!current) return '';
+    if (current.videoId) {
+      const u = new URL('https://www.youtube.com/watch');
+      u.searchParams.set('v', current.videoId);
+      if (current.playlistId) u.searchParams.set('list', current.playlistId);
+      if (current.start) u.searchParams.set('t', current.start);
+      return u.href;
+    }
+    return 'https://www.youtube.com/playlist?list=' + encodeURIComponent(current.playlistId);
+  }
+  function openOnYouTube() {
+    const url = youtubeUrl();
+    if (url) window.open(url, '_blank', 'noopener');
+  }
+  openBtn?.addEventListener('click', openOnYouTube);
+  fallbackOpen?.addEventListener('click', openOnYouTube);
+
+  function stopPlayer() {
+    try { if (player && player.pauseVideo) player.pauseVideo(); } catch (_) {}
+    try {
+      const frame = player && player.getIframe ? player.getIframe() : rawFrame;
+      frame?.contentWindow?.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), '*');
+    } catch (_) {}
+  }
+  function removePlayer() {
+    try { if (player && player.destroy) player.destroy(); } catch (_) {}
+    player = null;
+    rawFrame = null;
+    host.innerHTML = '';
+    if (miniStage) {
+      const old = miniStage.querySelector('#swmYoutubeHost');
+      if (old && old.parentNode !== host) host.appendChild(old);
+    }
+    host.style.display = 'none';
+    if (pinned) pinned = false;
+    dock?.classList.remove('show');
+    if (canvas) canvas.style.display = 'block';
+  }
+
+  function ensureApi() {
+    if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+    if (apiPromise) return apiPromise;
+    apiPromise = new Promise((resolve, reject) => {
+      const previous = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function() {
+        try { if (typeof previous === 'function') previous(); } catch (_) {}
+        resolve(window.YT);
+      };
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.onerror = () => reject(new Error('تعذر تحميل مشغل YouTube API.'));
+      document.head.appendChild(tag);
+      setTimeout(() => reject(new Error('انتهت مهلة تحميل مشغل YouTube.')), 12000);
+    });
+    return apiPromise;
+  }
+
+  function embedParams(parsed) {
+    const params = {
+      autoplay: 1, controls: 1, playsinline: 1, rel: 0,
+      enablejsapi: 1, origin: location.origin,
+      widget_referrer: location.href
+    };
+    if (parsed.start) {
+      const n = /^\d+$/.test(parsed.start) ? Number(parsed.start) : 0;
+      if (n > 0) params.start = n;
+    }
+    if (parsed.playlistId) params.list = parsed.playlistId;
+    return params;
+  }
+
+  async function playInside() {
+    const raw = input.value.trim();
+    let parsed;
+    try { parsed = parseYouTube(raw); }
+    catch (e) { showFallback(e.message); return; }
+    current = parsed;
+    try { localStorage.setItem(KEY, raw); } catch (_) {}
+    hideFallback();
+
+    // A local file URL has no normal HTTPS site origin/Referer. Do not pretend embedding is reliable.
+    if (location.protocol === 'file:') {
+      showFallback('الملف مفتوح محليًا (file://). YouTube قد يرفض التشغيل بخطأ 153 لغياب HTTP Referer. افتح الفيديو مباشرة في YouTube أو انشر الملف على HTTPS.');
+      return;
+    }
+    if (!['https:','http:'].includes(location.protocol)) {
+      showFallback('هذا السياق لا يوفر عنوان ويب مناسبًا لمشغل YouTube.');
+      return;
+    }
+
+    try {
+      stopPlayer();
+      try { if (player?.destroy) player.destroy(); } catch (_) {}
+      player = null;
+      host.innerHTML = '';
+      host.style.display = 'block';
+      if (canvas) canvas.style.display = 'none';
+      if (mainVideo) { mainVideo.pause(); mainVideo.style.display = 'none'; }
+
+      const placeholder = document.createElement('div');
+      placeholder.id = 'swmYoutubeApiPlayer';
+      placeholder.style.cssText = 'width:100%;height:100%;background:#000';
+      host.appendChild(placeholder);
+
+      const YTApi = await ensureApi();
+      const vars = embedParams(parsed);
+      player = new YTApi.Player('swmYoutubeApiPlayer', {
+        width: '100%', height: '100%',
+        videoId: parsed.videoId || undefined,
+        playerVars: Object.assign(vars, parsed.videoId ? {} : {listType:'playlist', list:parsed.playlistId}),
+        events: {
+          onReady: function(ev) {
+            const frame = ev.target.getIframe();
+            frame.setAttribute('title', 'YouTube Study With Me');
+            frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+            frame.setAttribute('allowfullscreen', '');
+            frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            say('تم تحميل مشغل YouTube. لو لم يبدأ تلقائيًا اضغط تشغيل داخل الفيديو؛ بعض المتصفحات تمنع autoplay بالصوت.');
+          },
+          onError: function(ev) {
+            const messages = {
+              2:'رابط أو معرّف الفيديو غير صالح.',
+              5:'المتصفح لم يتمكن من تشغيل صيغة الفيديو.',
+              100:'الفيديو محذوف أو خاص أو غير متاح.',
+              101:'صاحب الفيديو منع تشغيله داخل المواقع (Embedding).',
+              150:'صاحب الفيديو منع تشغيله داخل المواقع (Embedding).',
+              153:'YouTube لم يتلقَّ معلومات تعريف المصدر (HTTP Referer). جرّب الاستضافة على HTTPS.'
+            };
+            showFallback(messages[ev.data] || ('تعذر تشغيل الفيديو داخل الصفحة (رمز ' + ev.data + ').'));
+          },
+          onAutoplayBlocked: function() {
+            say('المتصفح منع التشغيل التلقائي. اضغط زر التشغيل داخل مشغل YouTube.');
+          }
+        }
+      });
+      say('جاري تجهيز مشغل YouTube...');
+    } catch (e) {
+      // API failure fallback: use a standard iframe on the hosted page, with a persistent external-open option.
+      host.innerHTML = '';
+      const frame = document.createElement('iframe');
+      const base = parsed.videoId
+        ? 'https://www.youtube.com/embed/' + encodeURIComponent(parsed.videoId)
+        : 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(parsed.playlistId);
+      const params = new URLSearchParams({autoplay:'1',playsinline:'1',controls:'1',rel:'0'});
+      if (parsed.playlistId && parsed.videoId) params.set('list', parsed.playlistId);
+      frame.src = base + (base.includes('?') ? '&' : '?') + params.toString();
+      frame.title = 'YouTube Study With Me';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      host.appendChild(frame);
+      rawFrame = frame;
+      say('تم فتح مشغل YouTube الأساسي. لو ظهر "غير متاح" استخدم زر فتح YouTube.');
+    }
+  }
+  loadBtn.addEventListener('click', playInside);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') playInside(); });
+
+  function getPlayerFrame() {
+    try { return player?.getIframe?.() || rawFrame || host.querySelector('iframe'); }
+    catch (_) { return rawFrame || host.querySelector('iframe'); }
+  }
+  function returnFrameToMain() {
+    const frame = getPlayerFrame();
+    if (frame && frame.parentNode !== host) host.appendChild(frame);
+    pinned = false;
+    host.style.display = 'block';
+    if (dock) dock.classList.remove('show');
+    say('تم إرجاع فيديو YouTube إلى المشغل الرئيسي.');
+  }
+  function pinFrame() {
+    const frame = getPlayerFrame();
+    if (!frame || !miniStage) return;
+    if (player?.pauseVideo && !pinned) {
+      // The existing pin handler is allowed to finish first; then the iframe is moved, not cloned.
+    }
+    miniCanvas && (miniCanvas.style.display = 'none');
+    miniVideo && (miniVideo.style.display = 'none');
+    miniVideo?.pause();
+    host.style.display = 'block';
+    miniStage.appendChild(frame);
+    pinned = true;
+    dock?.classList.add('show');
+    dock?.classList.remove('collapsed');
+    say('الفيديو مثبت في المشغل المصغّر. سيستمر أثناء التنقل داخل أقسام التطبيق.');
+  }
+  document.getElementById('swmPinBtn')?.addEventListener('click', () => {
+    if (current && (player || rawFrame || host.querySelector('iframe'))) {
+      setTimeout(pinFrame, 0);
+    }
+  });
+  document.getElementById('miniSwmReturn')?.addEventListener('click', returnFrameToMain);
+  document.getElementById('miniSwmClose')?.addEventListener('click', () => {
+    if (pinned) {
+      stopPlayer();
+      returnFrameToMain();
+      host.style.display = 'none';
+      if (canvas) canvas.style.display = 'block';
+    }
+  });
+
+  function pauseUnlessPinned() {
+    if (!pinned) stopPlayer();
+  }
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.view !== 'swmView') pauseUnlessPinned();
+    });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !pinned) {
+      stopPlayer();
+      if (mainVideo && !mainVideo.paused) mainVideo.pause();
+    }
+  });
+  window.addEventListener('pagehide', () => { if (!pinned) stopPlayer(); });
+
+  // If the saved URL exists, keep it ready in the input only. Never autoplay on page load.
+  if (input.value) say('تم استرجاع آخر رابط محفوظ. اضغط «تشغيل داخل التطبيق» لبدء الفيديو.');
+})();
+</script>
+
+</body>
+</html>
